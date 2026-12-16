@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insurance-policy-enquiry"
+version = "1.2.0"
+requires-python = ">=3.11,<3.15"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+insurance_poc = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["live: explicitly authorized live provider smoke tests"]
+
+[tool.ruff]
+# Preserve the supplied dataset utilities verbatim.
+extend-exclude = ["data/dataset-v2"]
+line-length = 100
+target-version = "py311"

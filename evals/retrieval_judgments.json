@@ -1,0 +1,185 @@
+{
+  "version": "as3-retrieval-v1",
+  "cases": [
+    {
+      "id": "c-term",
+      "split": "calibration",
+      "query": "Find pure term policies",
+      "relevant": {
+        "policy_type": "pure_term"
+      },
+      "partial": {
+        "category_group": "Life Insurance"
+      }
+    },
+    {
+      "id": "c-medical",
+      "split": "calibration",
+      "query": "Find medical insurance",
+      "relevant": {
+        "policy_type": "health_indemnity"
+      },
+      "partial": {
+        "category_group": "General / Health Insurance"
+      }
+    },
+    {
+      "id": "c-ulip",
+      "split": "calibration",
+      "query": "Unit linked insurance with minimum 1 crore",
+      "relevant": {
+        "policy_type": "ulip",
+        "min_coverage": 10000000
+      },
+      "partial": {
+        "policy_type": "ulip"
+      }
+    },
+    {
+      "id": "c-grace",
+      "split": "calibration",
+      "query": "Find a pure term policy with 30 days grace period",
+      "relevant": {
+        "policy_type": "pure_term",
+        "grace_days": 30
+      },
+      "partial": {
+        "policy_type": "pure_term"
+      }
+    },
+    {
+      "id": "c-nomatch",
+      "split": "calibration",
+      "query": "Find a money back policy",
+      "relevant": {
+        "policy_type": "money_back"
+      }
+    },
+    {
+      "id": "c-irrelevant",
+      "split": "calibration",
+      "query": "How far away is Jupiter from the sun?",
+      "relevant": {},
+      "decision": "reject"
+    },
+    {
+      "id": "c-conflict",
+      "split": "calibration",
+      "query": "Find whole life with minimum 2 crore and maximum 1 crore",
+      "relevant": {},
+      "decision": "reject"
+    },
+    {
+      "id": "h-life",
+      "split": "heldout",
+      "query": "Find a term cover for exactly 40 years with minimum INR 1 crore",
+      "relevant": {
+        "policy_type": "pure_term",
+        "term_years": 40,
+        "min_coverage": 10000000
+      },
+      "partial": {
+        "policy_type": "pure_term"
+      }
+    },
+    {
+      "id": "h-duration",
+      "split": "heldout",
+      "query": "A 20-year pure term policy",
+      "relevant": {
+        "policy_type": "pure_term",
+        "term_years": 20
+      },
+      "partial": {
+        "policy_type": "pure_term"
+      }
+    },
+    {
+      "id": "h-critical",
+      "split": "heldout",
+      "query": "Find critical illness with 40-year term and minimum 2 crore coverage",
+      "relevant": {
+        "policy_type": "critical_illness",
+        "term_years": 40,
+        "min_coverage": 20000000
+      }
+    },
+    {
+      "id": "h-wait",
+      "split": "heldout",
+      "query": "Find a pure term policy with waiting period of 60 days",
+      "relevant": {
+        "policy_type": "pure_term",
+        "waiting_period_days": 60
+      },
+      "partial": {
+        "policy_type": "pure_term"
+      }
+    },
+    {
+      "id": "h-exclusion",
+      "split": "heldout",
+      "query": "Find pure term with exclusion self-inflicted harm within the first 12 policy months",
+      "relevant": {
+        "policy_type": "pure_term",
+        "sample_exclusion": "self-inflicted harm within the first 12 policy months"
+      },
+      "partial": {
+        "policy_type": "pure_term"
+      }
+    },
+    {
+      "id": "h-comma",
+      "split": "heldout",
+      "query": "Find endowment with minimum INR 20,000,000 in coverage",
+      "relevant": {
+        "policy_type": "endowment",
+        "min_coverage": 20000000
+      }
+    },
+    {
+      "id": "h-unavailable",
+      "split": "heldout",
+      "query": "Find personal accident insurance",
+      "relevant": {
+        "policy_type": "personal_accident"
+      }
+    },
+    {
+      "id": "h-ambiguous",
+      "split": "heldout",
+      "query": "Find endowment or whole life",
+      "relevant": {},
+      "decision": "reject"
+    },
+    {
+      "id": "h-irrelevant",
+      "split": "heldout",
+      "query": "How do I make pancakes?",
+      "relevant": {},
+      "decision": "reject"
+    },
+    {
+      "id": "h-freelook",
+      "split": "heldout",
+      "query": "Find whole life with free-look period of 15 days",
+      "relevant": {
+        "policy_type": "whole_life",
+        "freelook_days": 15
+      },
+      "partial": {
+        "policy_type": "whole_life"
+      }
+    },
+    {
+      "id": "h-coverage",
+      "split": "heldout",
+      "query": "Find a 40-year pure term policy with maximum 10 lakh coverage",
+      "relevant": {
+        "policy_type": "pure_term",
+        "term_years": 40,
+        "max_coverage": 1000000
+      }
+    }
+  ]
+}

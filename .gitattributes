@@ -1,0 +1,10 @@
+# Preserve the supplied policy manifest's fingerprint across Git checkouts.
+data/synthetic_insurance_policies_manifest.csv -text
+/data/synthetic_policy_pdfs/**/*.pdf -text
+/data/dataset-v2/** -text
+/evals/pdf_retrieval_golden_dataset.json -text
+/deploy/*.sh text eol=lf
+/requirements/*.txt text eol=lf
+/evals/reports export-ignore
+/scripts/*.sh text eol=lf
+/requirements/*.lock text eol=lf

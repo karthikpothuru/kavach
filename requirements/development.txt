@@ -1,0 +1,2 @@
+-r test.txt
+ruff==0.14.13

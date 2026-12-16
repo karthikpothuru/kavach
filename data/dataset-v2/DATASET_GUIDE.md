@@ -1,0 +1,9 @@
+# Synthetic insurance dataset v2
+
+Training only. All additional clauses are fictional, not actual insurance terms. The original CSV is unchanged and remains authoritative for structured filtering. The original summary is reproduced in section 1. Do not index CSV summary and PDF text together by default.
+
+60 PDFs, six categories, six pages each, 12 numbered sections (two per page). Filenames are policy IDs. Use the category and doc_id from the manifest to locate each PDF. Remove repeated page title, identity line and footer from body text, retaining identity in metadata. Preserve page numbers. Section-based splitting is recommended, with recursive splitting inside oversized sections (initial 1000 characters, 150 overlap within section). Compare with recursive-only splitting. Use unique chunk IDs and group results by policy ID. Do not assume all embedding providers accept the same token length.
+
+Evaluation JSON contains 240 generated question/answer fixtures with primary evidence pages and development/held-out labels (192/48). Some answers also appear in other sections, especially illustrations; primary evidence is not an exhaustive relevance judgment. These are evidence-presence checks, not measured retrieval scores. Add paraphrases, negative and cross-policy questions before final evaluation. Do not tune on held-out cases.
+
+Generation: `pip install reportlab pymupdf`, then `python generate_policy_pdfs.py` and `python validate_dataset.py` from this folder. Generation overwrites the PDFs and evaluation JSON, not the CSV. No cloud calls needed. The generated servicing channels, acknowledgement targets and required forms vary deterministically by manifest row. Common language and uniform layout are intentional simplifications. No actual underwriting or legal review was performed. No POC code was changed.

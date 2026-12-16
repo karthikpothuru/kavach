@@ -1,0 +1,10 @@
+-r runtime.txt
+langchain-google-genai==4.2.0
+langchain-ollama==1.0.1
+langchain-openai==1.1.14
+pytest==9.0.3
+pytest-cov==7.0.0
+ruff==0.14.13
+langgraph==1.3.3
+langgraph-checkpoint-sqlite==3.2.0
+reportlab==5.1.3

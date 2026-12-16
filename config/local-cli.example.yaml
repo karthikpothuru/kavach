@@ -1,0 +1,32 @@
+application:
+  environment: development
+llm:
+  provider: ollama
+  model: qwen2.5:7b
+  base_url: http://127.0.0.1:11434
+  timeout_seconds: 180
+embedding:
+  provider: ollama
+  model: nomic-embed-text:latest
+  base_url: http://127.0.0.1:11434
+  dimensions: auto
+  normalize_embeddings: true
+  batch_size: 8
+  timeout_seconds: 120
+vector_store:
+  provider: chroma
+  storage_mode: memory
+dataset:
+  path: data/synthetic_insurance_policies_manifest.csv
+ingestion:
+  source: pdf
+  pdf_root: data/synthetic_policy_pdfs
+  chunking:
+    strategy: section
+    chunk_size: 1000
+    chunk_overlap: 150
+memory:
+  long_term:
+    enabled: true
+    provider: sqlite
+    database_path: data/memory/v120-local-cli-test.db

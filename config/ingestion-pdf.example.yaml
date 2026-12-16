@@ -1,0 +1,9 @@
+# Merge this fragment into the existing application YAML.
+# Existing dataset.path supplies the authoritative manifest.
+ingestion:
+  source: pdf
+  pdf_root: data/synthetic_policy_pdfs
+  chunking:
+    strategy: section
+    chunk_size: 1000
+    chunk_overlap: 150

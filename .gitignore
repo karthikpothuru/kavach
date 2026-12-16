@@ -1,0 +1,19 @@
+.venv/
+.uv-cache/
+.pip-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+.env
+data/memory/*
+
+# Machine-specific configuration files
+/config/application.yaml
+/config/application-local.yaml
+/config/local-*.test.yaml
+/config/kavach.local.yaml
+/runtime/
+/artifacts/
+/evals/reports/

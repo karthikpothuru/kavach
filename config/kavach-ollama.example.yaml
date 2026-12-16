@@ -1,0 +1,19 @@
+application:
+  environment: development
+llm:
+  provider: ollama
+  model: qwen2.5:7b
+  base_url: http://127.0.0.1:11434
+  timeout_seconds: 55
+  max_retries: 0
+embedding:
+  provider: ollama
+  model: nomic-embed-text
+  base_url: http://127.0.0.1:11434
+  dimensions: auto
+  batch_size: 8
+vector_store:
+  provider: chroma
+  storage_mode: memory
+ingestion:
+  source: csv

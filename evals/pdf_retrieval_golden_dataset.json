@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "PDF-001",
+    "question": "Where should I submit a claim for IHC-PURE-101?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "IHC-PURE-101",
+    "source_file": "pure_term/IHC-PURE-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-002",
+    "question": "What is the claim acknowledgement target for IHC-PURE-101?",
+    "expected_answer": "2 business days",
+    "doc_id": "IHC-PURE-101",
+    "source_file": "pure_term/IHC-PURE-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-003",
+    "question": "What additional claim form is required for IHC-PURE-101?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "IHC-PURE-101",
+    "source_file": "pure_term/IHC-PURE-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-004",
+    "question": "What is the original sample exclusion for IHC-PURE-101?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "IHC-PURE-101",
+    "source_file": "pure_term/IHC-PURE-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-005",
+    "question": "Where should I submit a claim for SSI-PURE-102?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "SSI-PURE-102",
+    "source_file": "pure_term/SSI-PURE-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-006",
+    "question": "What is the claim acknowledgement target for SSI-PURE-102?",
+    "expected_answer": "2 business days",
+    "doc_id": "SSI-PURE-102",
+    "source_file": "pure_term/SSI-PURE-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-007",
+    "question": "What additional claim form is required for SSI-PURE-102?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "SSI-PURE-102",
+    "source_file": "pure_term/SSI-PURE-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-008",
+    "question": "What is the original sample exclusion for SSI-PURE-102?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "SSI-PURE-102",
+    "source_file": "pure_term/SSI-PURE-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-009",
+    "question": "Where should I submit a claim for HML-PURE-103?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "HML-PURE-103",
+    "source_file": "pure_term/HML-PURE-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-010",
+    "question": "What is the claim acknowledgement target for HML-PURE-103?",
+    "expected_answer": "2 business days",
+    "doc_id": "HML-PURE-103",
+    "source_file": "pure_term/HML-PURE-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-011",
+    "question": "What additional claim form is required for HML-PURE-103?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "HML-PURE-103",
+    "source_file": "pure_term/HML-PURE-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-012",
+    "question": "What is the original sample exclusion for HML-PURE-103?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "HML-PURE-103",
+    "source_file": "pure_term/HML-PURE-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-013",
+    "question": "Where should I submit a claim for SHA-PURE-104?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SHA-PURE-104",
+    "source_file": "pure_term/SHA-PURE-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-014",
+    "question": "What is the claim acknowledgement target for SHA-PURE-104?",
+    "expected_answer": "3 business days",
+    "doc_id": "SHA-PURE-104",
+    "source_file": "pure_term/SHA-PURE-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-015",
+    "question": "What additional claim form is required for SHA-PURE-104?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "SHA-PURE-104",
+    "source_file": "pure_term/SHA-PURE-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-016",
+    "question": "What is the original sample exclusion for SHA-PURE-104?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "SHA-PURE-104",
+    "source_file": "pure_term/SHA-PURE-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-017",
+    "question": "Where should I submit a claim for CGF-PURE-105?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "CGF-PURE-105",
+    "source_file": "pure_term/CGF-PURE-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-018",
+    "question": "What is the claim acknowledgement target for CGF-PURE-105?",
+    "expected_answer": "3 business days",
+    "doc_id": "CGF-PURE-105",
+    "source_file": "pure_term/CGF-PURE-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-019",
+    "question": "What additional claim form is required for CGF-PURE-105?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "CGF-PURE-105",
+    "source_file": "pure_term/CGF-PURE-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-020",
+    "question": "What is the original sample exclusion for CGF-PURE-105?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "CGF-PURE-105",
+    "source_file": "pure_term/CGF-PURE-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-021",
+    "question": "Where should I submit a claim for NTL-PURE-106?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "NTL-PURE-106",
+    "source_file": "pure_term/NTL-PURE-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-022",
+    "question": "What is the claim acknowledgement target for NTL-PURE-106?",
+    "expected_answer": "3 business days",
+    "doc_id": "NTL-PURE-106",
+    "source_file": "pure_term/NTL-PURE-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-023",
+    "question": "What additional claim form is required for NTL-PURE-106?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "NTL-PURE-106",
+    "source_file": "pure_term/NTL-PURE-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-024",
+    "question": "What is the original sample exclusion for NTL-PURE-106?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "NTL-PURE-106",
+    "source_file": "pure_term/NTL-PURE-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-025",
+    "question": "Where should I submit a claim for BSL-PURE-107?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "BSL-PURE-107",
+    "source_file": "pure_term/BSL-PURE-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-026",
+    "question": "What is the claim acknowledgement target for BSL-PURE-107?",
+    "expected_answer": "5 business days",
+    "doc_id": "BSL-PURE-107",
+    "source_file": "pure_term/BSL-PURE-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-027",
+    "question": "What additional claim form is required for BSL-PURE-107?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "BSL-PURE-107",
+    "source_file": "pure_term/BSL-PURE-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-028",
+    "question": "What is the original sample exclusion for BSL-PURE-107?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "BSL-PURE-107",
+    "source_file": "pure_term/BSL-PURE-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-029",
+    "question": "Where should I submit a claim for OCL-PURE-108?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "OCL-PURE-108",
+    "source_file": "pure_term/OCL-PURE-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-030",
+    "question": "What is the claim acknowledgement target for OCL-PURE-108?",
+    "expected_answer": "5 business days",
+    "doc_id": "OCL-PURE-108",
+    "source_file": "pure_term/OCL-PURE-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-031",
+    "question": "What additional claim form is required for OCL-PURE-108?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "OCL-PURE-108",
+    "source_file": "pure_term/OCL-PURE-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-032",
+    "question": "What is the original sample exclusion for OCL-PURE-108?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "OCL-PURE-108",
+    "source_file": "pure_term/OCL-PURE-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-033",
+    "question": "Where should I submit a claim for AML-PURE-109?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "AML-PURE-109",
+    "source_file": "pure_term/AML-PURE-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-034",
+    "question": "What is the claim acknowledgement target for AML-PURE-109?",
+    "expected_answer": "5 business days",
+    "doc_id": "AML-PURE-109",
+    "source_file": "pure_term/AML-PURE-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-035",
+    "question": "What additional claim form is required for AML-PURE-109?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "AML-PURE-109",
+    "source_file": "pure_term/AML-PURE-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-036",
+    "question": "What is the original sample exclusion for AML-PURE-109?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "AML-PURE-109",
+    "source_file": "pure_term/AML-PURE-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-037",
+    "question": "Where should I submit a claim for VCA-PURE-110?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "VCA-PURE-110",
+    "source_file": "pure_term/VCA-PURE-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-038",
+    "question": "What is the claim acknowledgement target for VCA-PURE-110?",
+    "expected_answer": "2 business days",
+    "doc_id": "VCA-PURE-110",
+    "source_file": "pure_term/VCA-PURE-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-039",
+    "question": "What additional claim form is required for VCA-PURE-110?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "VCA-PURE-110",
+    "source_file": "pure_term/VCA-PURE-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-040",
+    "question": "What is the original sample exclusion for VCA-PURE-110?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "VCA-PURE-110",
+    "source_file": "pure_term/VCA-PURE-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-041",
+    "question": "Where should I submit a claim for SSI-ENDO-101?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "SSI-ENDO-101",
+    "source_file": "endowment/SSI-ENDO-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-042",
+    "question": "What is the claim acknowledgement target for SSI-ENDO-101?",
+    "expected_answer": "2 business days",
+    "doc_id": "SSI-ENDO-101",
+    "source_file": "endowment/SSI-ENDO-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-043",
+    "question": "What additional claim form is required for SSI-ENDO-101?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "SSI-ENDO-101",
+    "source_file": "endowment/SSI-ENDO-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-044",
+    "question": "What is the original sample exclusion for SSI-ENDO-101?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "SSI-ENDO-101",
+    "source_file": "endowment/SSI-ENDO-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-045",
+    "question": "Where should I submit a claim for OCL-ENDO-102?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "OCL-ENDO-102",
+    "source_file": "endowment/OCL-ENDO-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-046",
+    "question": "What is the claim acknowledgement target for OCL-ENDO-102?",
+    "expected_answer": "2 business days",
+    "doc_id": "OCL-ENDO-102",
+    "source_file": "endowment/OCL-ENDO-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-047",
+    "question": "What additional claim form is required for OCL-ENDO-102?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "OCL-ENDO-102",
+    "source_file": "endowment/OCL-ENDO-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-048",
+    "question": "What is the original sample exclusion for OCL-ENDO-102?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "OCL-ENDO-102",
+    "source_file": "endowment/OCL-ENDO-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-049",
+    "question": "Where should I submit a claim for SHA-ENDO-103?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SHA-ENDO-103",
+    "source_file": "endowment/SHA-ENDO-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-050",
+    "question": "What is the claim acknowledgement target for SHA-ENDO-103?",
+    "expected_answer": "3 business days",
+    "doc_id": "SHA-ENDO-103",
+    "source_file": "endowment/SHA-ENDO-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-051",
+    "question": "What additional claim form is required for SHA-ENDO-103?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "SHA-ENDO-103",
+    "source_file": "endowment/SHA-ENDO-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-052",
+    "question": "What is the original sample exclusion for SHA-ENDO-103?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "SHA-ENDO-103",
+    "source_file": "endowment/SHA-ENDO-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-053",
+    "question": "Where should I submit a claim for IHC-ENDO-104?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "IHC-ENDO-104",
+    "source_file": "endowment/IHC-ENDO-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-054",
+    "question": "What is the claim acknowledgement target for IHC-ENDO-104?",
+    "expected_answer": "3 business days",
+    "doc_id": "IHC-ENDO-104",
+    "source_file": "endowment/IHC-ENDO-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-055",
+    "question": "What additional claim form is required for IHC-ENDO-104?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "IHC-ENDO-104",
+    "source_file": "endowment/IHC-ENDO-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-056",
+    "question": "What is the original sample exclusion for IHC-ENDO-104?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "IHC-ENDO-104",
+    "source_file": "endowment/IHC-ENDO-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-057",
+    "question": "Where should I submit a claim for VCA-ENDO-105?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "VCA-ENDO-105",
+    "source_file": "endowment/VCA-ENDO-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-058",
+    "question": "What is the claim acknowledgement target for VCA-ENDO-105?",
+    "expected_answer": "3 business days",
+    "doc_id": "VCA-ENDO-105",
+    "source_file": "endowment/VCA-ENDO-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-059",
+    "question": "What additional claim form is required for VCA-ENDO-105?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "VCA-ENDO-105",
+    "source_file": "endowment/VCA-ENDO-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-060",
+    "question": "What is the original sample exclusion for VCA-ENDO-105?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "VCA-ENDO-105",
+    "source_file": "endowment/VCA-ENDO-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-061",
+    "question": "Where should I submit a claim for BSL-ENDO-106?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "BSL-ENDO-106",
+    "source_file": "endowment/BSL-ENDO-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-062",
+    "question": "What is the claim acknowledgement target for BSL-ENDO-106?",
+    "expected_answer": "5 business days",
+    "doc_id": "BSL-ENDO-106",
+    "source_file": "endowment/BSL-ENDO-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-063",
+    "question": "What additional claim form is required for BSL-ENDO-106?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "BSL-ENDO-106",
+    "source_file": "endowment/BSL-ENDO-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-064",
+    "question": "What is the original sample exclusion for BSL-ENDO-106?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "BSL-ENDO-106",
+    "source_file": "endowment/BSL-ENDO-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-065",
+    "question": "Where should I submit a claim for HML-ENDO-107?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "HML-ENDO-107",
+    "source_file": "endowment/HML-ENDO-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-066",
+    "question": "What is the claim acknowledgement target for HML-ENDO-107?",
+    "expected_answer": "5 business days",
+    "doc_id": "HML-ENDO-107",
+    "source_file": "endowment/HML-ENDO-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-067",
+    "question": "What additional claim form is required for HML-ENDO-107?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "HML-ENDO-107",
+    "source_file": "endowment/HML-ENDO-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-068",
+    "question": "What is the original sample exclusion for HML-ENDO-107?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "HML-ENDO-107",
+    "source_file": "endowment/HML-ENDO-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-069",
+    "question": "Where should I submit a claim for NTL-ENDO-108?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "NTL-ENDO-108",
+    "source_file": "endowment/NTL-ENDO-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-070",
+    "question": "What is the claim acknowledgement target for NTL-ENDO-108?",
+    "expected_answer": "5 business days",
+    "doc_id": "NTL-ENDO-108",
+    "source_file": "endowment/NTL-ENDO-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-071",
+    "question": "What additional claim form is required for NTL-ENDO-108?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "NTL-ENDO-108",
+    "source_file": "endowment/NTL-ENDO-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-072",
+    "question": "What is the original sample exclusion for NTL-ENDO-108?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "NTL-ENDO-108",
+    "source_file": "endowment/NTL-ENDO-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-073",
+    "question": "Where should I submit a claim for CGF-ENDO-109?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "CGF-ENDO-109",
+    "source_file": "endowment/CGF-ENDO-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-074",
+    "question": "What is the claim acknowledgement target for CGF-ENDO-109?",
+    "expected_answer": "2 business days",
+    "doc_id": "CGF-ENDO-109",
+    "source_file": "endowment/CGF-ENDO-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-075",
+    "question": "What additional claim form is required for CGF-ENDO-109?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "CGF-ENDO-109",
+    "source_file": "endowment/CGF-ENDO-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-076",
+    "question": "What is the original sample exclusion for CGF-ENDO-109?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "CGF-ENDO-109",
+    "source_file": "endowment/CGF-ENDO-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-077",
+    "question": "Where should I submit a claim for AML-ENDO-110?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "AML-ENDO-110",
+    "source_file": "endowment/AML-ENDO-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-078",
+    "question": "What is the claim acknowledgement target for AML-ENDO-110?",
+    "expected_answer": "2 business days",
+    "doc_id": "AML-ENDO-110",
+    "source_file": "endowment/AML-ENDO-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-079",
+    "question": "What additional claim form is required for AML-ENDO-110?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "AML-ENDO-110",
+    "source_file": "endowment/AML-ENDO-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-080",
+    "question": "What is the original sample exclusion for AML-ENDO-110?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "AML-ENDO-110",
+    "source_file": "endowment/AML-ENDO-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-081",
+    "question": "Where should I submit a claim for CGF-WHOL-101?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "CGF-WHOL-101",
+    "source_file": "whole_life/CGF-WHOL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-082",
+    "question": "What is the claim acknowledgement target for CGF-WHOL-101?",
+    "expected_answer": "2 business days",
+    "doc_id": "CGF-WHOL-101",
+    "source_file": "whole_life/CGF-WHOL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-083",
+    "question": "What additional claim form is required for CGF-WHOL-101?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "CGF-WHOL-101",
+    "source_file": "whole_life/CGF-WHOL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-084",
+    "question": "What is the original sample exclusion for CGF-WHOL-101?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "CGF-WHOL-101",
+    "source_file": "whole_life/CGF-WHOL-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-085",
+    "question": "Where should I submit a claim for AML-WHOL-102?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "AML-WHOL-102",
+    "source_file": "whole_life/AML-WHOL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-086",
+    "question": "What is the claim acknowledgement target for AML-WHOL-102?",
+    "expected_answer": "3 business days",
+    "doc_id": "AML-WHOL-102",
+    "source_file": "whole_life/AML-WHOL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-087",
+    "question": "What additional claim form is required for AML-WHOL-102?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "AML-WHOL-102",
+    "source_file": "whole_life/AML-WHOL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-088",
+    "question": "What is the original sample exclusion for AML-WHOL-102?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "AML-WHOL-102",
+    "source_file": "whole_life/AML-WHOL-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-089",
+    "question": "Where should I submit a claim for BSL-WHOL-103?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "BSL-WHOL-103",
+    "source_file": "whole_life/BSL-WHOL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-090",
+    "question": "What is the claim acknowledgement target for BSL-WHOL-103?",
+    "expected_answer": "3 business days",
+    "doc_id": "BSL-WHOL-103",
+    "source_file": "whole_life/BSL-WHOL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-091",
+    "question": "What additional claim form is required for BSL-WHOL-103?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "BSL-WHOL-103",
+    "source_file": "whole_life/BSL-WHOL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-092",
+    "question": "What is the original sample exclusion for BSL-WHOL-103?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "BSL-WHOL-103",
+    "source_file": "whole_life/BSL-WHOL-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-093",
+    "question": "Where should I submit a claim for VCA-WHOL-104?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "VCA-WHOL-104",
+    "source_file": "whole_life/VCA-WHOL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-094",
+    "question": "What is the claim acknowledgement target for VCA-WHOL-104?",
+    "expected_answer": "3 business days",
+    "doc_id": "VCA-WHOL-104",
+    "source_file": "whole_life/VCA-WHOL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-095",
+    "question": "What additional claim form is required for VCA-WHOL-104?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "VCA-WHOL-104",
+    "source_file": "whole_life/VCA-WHOL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-096",
+    "question": "What is the original sample exclusion for VCA-WHOL-104?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "VCA-WHOL-104",
+    "source_file": "whole_life/VCA-WHOL-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-097",
+    "question": "Where should I submit a claim for SSI-WHOL-105?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SSI-WHOL-105",
+    "source_file": "whole_life/SSI-WHOL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-098",
+    "question": "What is the claim acknowledgement target for SSI-WHOL-105?",
+    "expected_answer": "5 business days",
+    "doc_id": "SSI-WHOL-105",
+    "source_file": "whole_life/SSI-WHOL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-099",
+    "question": "What additional claim form is required for SSI-WHOL-105?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "SSI-WHOL-105",
+    "source_file": "whole_life/SSI-WHOL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-100",
+    "question": "What is the original sample exclusion for SSI-WHOL-105?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "SSI-WHOL-105",
+    "source_file": "whole_life/SSI-WHOL-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-101",
+    "question": "Where should I submit a claim for NTL-WHOL-106?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "NTL-WHOL-106",
+    "source_file": "whole_life/NTL-WHOL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-102",
+    "question": "What is the claim acknowledgement target for NTL-WHOL-106?",
+    "expected_answer": "5 business days",
+    "doc_id": "NTL-WHOL-106",
+    "source_file": "whole_life/NTL-WHOL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-103",
+    "question": "What additional claim form is required for NTL-WHOL-106?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "NTL-WHOL-106",
+    "source_file": "whole_life/NTL-WHOL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-104",
+    "question": "What is the original sample exclusion for NTL-WHOL-106?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "NTL-WHOL-106",
+    "source_file": "whole_life/NTL-WHOL-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-105",
+    "question": "Where should I submit a claim for IHC-WHOL-107?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "IHC-WHOL-107",
+    "source_file": "whole_life/IHC-WHOL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-106",
+    "question": "What is the claim acknowledgement target for IHC-WHOL-107?",
+    "expected_answer": "5 business days",
+    "doc_id": "IHC-WHOL-107",
+    "source_file": "whole_life/IHC-WHOL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-107",
+    "question": "What additional claim form is required for IHC-WHOL-107?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "IHC-WHOL-107",
+    "source_file": "whole_life/IHC-WHOL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-108",
+    "question": "What is the original sample exclusion for IHC-WHOL-107?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "IHC-WHOL-107",
+    "source_file": "whole_life/IHC-WHOL-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-109",
+    "question": "Where should I submit a claim for OCL-WHOL-108?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "OCL-WHOL-108",
+    "source_file": "whole_life/OCL-WHOL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-110",
+    "question": "What is the claim acknowledgement target for OCL-WHOL-108?",
+    "expected_answer": "2 business days",
+    "doc_id": "OCL-WHOL-108",
+    "source_file": "whole_life/OCL-WHOL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-111",
+    "question": "What additional claim form is required for OCL-WHOL-108?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "OCL-WHOL-108",
+    "source_file": "whole_life/OCL-WHOL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-112",
+    "question": "What is the original sample exclusion for OCL-WHOL-108?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "OCL-WHOL-108",
+    "source_file": "whole_life/OCL-WHOL-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-113",
+    "question": "Where should I submit a claim for HML-WHOL-109?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "HML-WHOL-109",
+    "source_file": "whole_life/HML-WHOL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-114",
+    "question": "What is the claim acknowledgement target for HML-WHOL-109?",
+    "expected_answer": "2 business days",
+    "doc_id": "HML-WHOL-109",
+    "source_file": "whole_life/HML-WHOL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-115",
+    "question": "What additional claim form is required for HML-WHOL-109?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "HML-WHOL-109",
+    "source_file": "whole_life/HML-WHOL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-116",
+    "question": "What is the original sample exclusion for HML-WHOL-109?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "HML-WHOL-109",
+    "source_file": "whole_life/HML-WHOL-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-117",
+    "question": "Where should I submit a claim for SHA-WHOL-110?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "SHA-WHOL-110",
+    "source_file": "whole_life/SHA-WHOL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-118",
+    "question": "What is the claim acknowledgement target for SHA-WHOL-110?",
+    "expected_answer": "2 business days",
+    "doc_id": "SHA-WHOL-110",
+    "source_file": "whole_life/SHA-WHOL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-119",
+    "question": "What additional claim form is required for SHA-WHOL-110?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "SHA-WHOL-110",
+    "source_file": "whole_life/SHA-WHOL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-120",
+    "question": "What is the original sample exclusion for SHA-WHOL-110?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "SHA-WHOL-110",
+    "source_file": "whole_life/SHA-WHOL-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-121",
+    "question": "Where should I submit a claim for BSL-ULIP-101?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "BSL-ULIP-101",
+    "source_file": "ulip/BSL-ULIP-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-122",
+    "question": "What is the claim acknowledgement target for BSL-ULIP-101?",
+    "expected_answer": "3 business days",
+    "doc_id": "BSL-ULIP-101",
+    "source_file": "ulip/BSL-ULIP-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-123",
+    "question": "What additional claim form is required for BSL-ULIP-101?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "BSL-ULIP-101",
+    "source_file": "ulip/BSL-ULIP-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-124",
+    "question": "What is the original sample exclusion for BSL-ULIP-101?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "BSL-ULIP-101",
+    "source_file": "ulip/BSL-ULIP-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-125",
+    "question": "Where should I submit a claim for VCA-ULIP-102?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "VCA-ULIP-102",
+    "source_file": "ulip/VCA-ULIP-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-126",
+    "question": "What is the claim acknowledgement target for VCA-ULIP-102?",
+    "expected_answer": "3 business days",
+    "doc_id": "VCA-ULIP-102",
+    "source_file": "ulip/VCA-ULIP-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-127",
+    "question": "What additional claim form is required for VCA-ULIP-102?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "VCA-ULIP-102",
+    "source_file": "ulip/VCA-ULIP-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-128",
+    "question": "What is the original sample exclusion for VCA-ULIP-102?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "VCA-ULIP-102",
+    "source_file": "ulip/VCA-ULIP-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-129",
+    "question": "Where should I submit a claim for IHC-ULIP-103?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "IHC-ULIP-103",
+    "source_file": "ulip/IHC-ULIP-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-130",
+    "question": "What is the claim acknowledgement target for IHC-ULIP-103?",
+    "expected_answer": "3 business days",
+    "doc_id": "IHC-ULIP-103",
+    "source_file": "ulip/IHC-ULIP-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-131",
+    "question": "What additional claim form is required for IHC-ULIP-103?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "IHC-ULIP-103",
+    "source_file": "ulip/IHC-ULIP-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-132",
+    "question": "What is the original sample exclusion for IHC-ULIP-103?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "IHC-ULIP-103",
+    "source_file": "ulip/IHC-ULIP-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-133",
+    "question": "Where should I submit a claim for CGF-ULIP-104?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "CGF-ULIP-104",
+    "source_file": "ulip/CGF-ULIP-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-134",
+    "question": "What is the claim acknowledgement target for CGF-ULIP-104?",
+    "expected_answer": "5 business days",
+    "doc_id": "CGF-ULIP-104",
+    "source_file": "ulip/CGF-ULIP-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-135",
+    "question": "What additional claim form is required for CGF-ULIP-104?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "CGF-ULIP-104",
+    "source_file": "ulip/CGF-ULIP-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-136",
+    "question": "What is the original sample exclusion for CGF-ULIP-104?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "CGF-ULIP-104",
+    "source_file": "ulip/CGF-ULIP-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-137",
+    "question": "Where should I submit a claim for HML-ULIP-105?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "HML-ULIP-105",
+    "source_file": "ulip/HML-ULIP-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-138",
+    "question": "What is the claim acknowledgement target for HML-ULIP-105?",
+    "expected_answer": "5 business days",
+    "doc_id": "HML-ULIP-105",
+    "source_file": "ulip/HML-ULIP-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-139",
+    "question": "What additional claim form is required for HML-ULIP-105?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "HML-ULIP-105",
+    "source_file": "ulip/HML-ULIP-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-140",
+    "question": "What is the original sample exclusion for HML-ULIP-105?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "HML-ULIP-105",
+    "source_file": "ulip/HML-ULIP-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-141",
+    "question": "Where should I submit a claim for SSI-ULIP-106?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "SSI-ULIP-106",
+    "source_file": "ulip/SSI-ULIP-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-142",
+    "question": "What is the claim acknowledgement target for SSI-ULIP-106?",
+    "expected_answer": "5 business days",
+    "doc_id": "SSI-ULIP-106",
+    "source_file": "ulip/SSI-ULIP-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-143",
+    "question": "What additional claim form is required for SSI-ULIP-106?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "SSI-ULIP-106",
+    "source_file": "ulip/SSI-ULIP-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-144",
+    "question": "What is the original sample exclusion for SSI-ULIP-106?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "SSI-ULIP-106",
+    "source_file": "ulip/SSI-ULIP-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-145",
+    "question": "Where should I submit a claim for SHA-ULIP-107?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SHA-ULIP-107",
+    "source_file": "ulip/SHA-ULIP-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-146",
+    "question": "What is the claim acknowledgement target for SHA-ULIP-107?",
+    "expected_answer": "2 business days",
+    "doc_id": "SHA-ULIP-107",
+    "source_file": "ulip/SHA-ULIP-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-147",
+    "question": "What additional claim form is required for SHA-ULIP-107?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "SHA-ULIP-107",
+    "source_file": "ulip/SHA-ULIP-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-148",
+    "question": "What is the original sample exclusion for SHA-ULIP-107?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "SHA-ULIP-107",
+    "source_file": "ulip/SHA-ULIP-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-149",
+    "question": "Where should I submit a claim for OCL-ULIP-108?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "OCL-ULIP-108",
+    "source_file": "ulip/OCL-ULIP-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-150",
+    "question": "What is the claim acknowledgement target for OCL-ULIP-108?",
+    "expected_answer": "2 business days",
+    "doc_id": "OCL-ULIP-108",
+    "source_file": "ulip/OCL-ULIP-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-151",
+    "question": "What additional claim form is required for OCL-ULIP-108?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "OCL-ULIP-108",
+    "source_file": "ulip/OCL-ULIP-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-152",
+    "question": "What is the original sample exclusion for OCL-ULIP-108?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "OCL-ULIP-108",
+    "source_file": "ulip/OCL-ULIP-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-153",
+    "question": "Where should I submit a claim for NTL-ULIP-109?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "NTL-ULIP-109",
+    "source_file": "ulip/NTL-ULIP-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-154",
+    "question": "What is the claim acknowledgement target for NTL-ULIP-109?",
+    "expected_answer": "2 business days",
+    "doc_id": "NTL-ULIP-109",
+    "source_file": "ulip/NTL-ULIP-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-155",
+    "question": "What additional claim form is required for NTL-ULIP-109?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "NTL-ULIP-109",
+    "source_file": "ulip/NTL-ULIP-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-156",
+    "question": "What is the original sample exclusion for NTL-ULIP-109?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "NTL-ULIP-109",
+    "source_file": "ulip/NTL-ULIP-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-157",
+    "question": "Where should I submit a claim for AML-ULIP-110?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "AML-ULIP-110",
+    "source_file": "ulip/AML-ULIP-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-158",
+    "question": "What is the claim acknowledgement target for AML-ULIP-110?",
+    "expected_answer": "3 business days",
+    "doc_id": "AML-ULIP-110",
+    "source_file": "ulip/AML-ULIP-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-159",
+    "question": "What additional claim form is required for AML-ULIP-110?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "AML-ULIP-110",
+    "source_file": "ulip/AML-ULIP-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-160",
+    "question": "What is the original sample exclusion for AML-ULIP-110?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "AML-ULIP-110",
+    "source_file": "ulip/AML-ULIP-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-161",
+    "question": "Where should I submit a claim for NTL-HEAL-101?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "NTL-HEAL-101",
+    "source_file": "health_indemnity/NTL-HEAL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-162",
+    "question": "What is the claim acknowledgement target for NTL-HEAL-101?",
+    "expected_answer": "3 business days",
+    "doc_id": "NTL-HEAL-101",
+    "source_file": "health_indemnity/NTL-HEAL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-163",
+    "question": "What additional claim form is required for NTL-HEAL-101?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "NTL-HEAL-101",
+    "source_file": "health_indemnity/NTL-HEAL-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-164",
+    "question": "What is the original sample exclusion for NTL-HEAL-101?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "NTL-HEAL-101",
+    "source_file": "health_indemnity/NTL-HEAL-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-165",
+    "question": "Where should I submit a claim for VCA-HEAL-102?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "VCA-HEAL-102",
+    "source_file": "health_indemnity/VCA-HEAL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-166",
+    "question": "What is the claim acknowledgement target for VCA-HEAL-102?",
+    "expected_answer": "3 business days",
+    "doc_id": "VCA-HEAL-102",
+    "source_file": "health_indemnity/VCA-HEAL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-167",
+    "question": "What additional claim form is required for VCA-HEAL-102?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "VCA-HEAL-102",
+    "source_file": "health_indemnity/VCA-HEAL-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-168",
+    "question": "What is the original sample exclusion for VCA-HEAL-102?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "VCA-HEAL-102",
+    "source_file": "health_indemnity/VCA-HEAL-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-169",
+    "question": "Where should I submit a claim for BSL-HEAL-103?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "BSL-HEAL-103",
+    "source_file": "health_indemnity/BSL-HEAL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-170",
+    "question": "What is the claim acknowledgement target for BSL-HEAL-103?",
+    "expected_answer": "5 business days",
+    "doc_id": "BSL-HEAL-103",
+    "source_file": "health_indemnity/BSL-HEAL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-171",
+    "question": "What additional claim form is required for BSL-HEAL-103?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "BSL-HEAL-103",
+    "source_file": "health_indemnity/BSL-HEAL-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-172",
+    "question": "What is the original sample exclusion for BSL-HEAL-103?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "BSL-HEAL-103",
+    "source_file": "health_indemnity/BSL-HEAL-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-173",
+    "question": "Where should I submit a claim for AML-HEAL-104?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "AML-HEAL-104",
+    "source_file": "health_indemnity/AML-HEAL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-174",
+    "question": "What is the claim acknowledgement target for AML-HEAL-104?",
+    "expected_answer": "5 business days",
+    "doc_id": "AML-HEAL-104",
+    "source_file": "health_indemnity/AML-HEAL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-175",
+    "question": "What additional claim form is required for AML-HEAL-104?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "AML-HEAL-104",
+    "source_file": "health_indemnity/AML-HEAL-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-176",
+    "question": "What is the original sample exclusion for AML-HEAL-104?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "AML-HEAL-104",
+    "source_file": "health_indemnity/AML-HEAL-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-177",
+    "question": "Where should I submit a claim for HML-HEAL-105?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "HML-HEAL-105",
+    "source_file": "health_indemnity/HML-HEAL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-178",
+    "question": "What is the claim acknowledgement target for HML-HEAL-105?",
+    "expected_answer": "5 business days",
+    "doc_id": "HML-HEAL-105",
+    "source_file": "health_indemnity/HML-HEAL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-179",
+    "question": "What additional claim form is required for HML-HEAL-105?",
+    "expected_answer": "policy schedule copy",
+    "doc_id": "HML-HEAL-105",
+    "source_file": "health_indemnity/HML-HEAL-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-180",
+    "question": "What is the original sample exclusion for HML-HEAL-105?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "HML-HEAL-105",
+    "source_file": "health_indemnity/HML-HEAL-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-181",
+    "question": "Where should I submit a claim for SHA-HEAL-106?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SHA-HEAL-106",
+    "source_file": "health_indemnity/SHA-HEAL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-182",
+    "question": "What is the claim acknowledgement target for SHA-HEAL-106?",
+    "expected_answer": "2 business days",
+    "doc_id": "SHA-HEAL-106",
+    "source_file": "health_indemnity/SHA-HEAL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-183",
+    "question": "What additional claim form is required for SHA-HEAL-106?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "SHA-HEAL-106",
+    "source_file": "health_indemnity/SHA-HEAL-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-184",
+    "question": "What is the original sample exclusion for SHA-HEAL-106?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "SHA-HEAL-106",
+    "source_file": "health_indemnity/SHA-HEAL-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-185",
+    "question": "Where should I submit a claim for IHC-HEAL-107?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "IHC-HEAL-107",
+    "source_file": "health_indemnity/IHC-HEAL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-186",
+    "question": "What is the claim acknowledgement target for IHC-HEAL-107?",
+    "expected_answer": "2 business days",
+    "doc_id": "IHC-HEAL-107",
+    "source_file": "health_indemnity/IHC-HEAL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-187",
+    "question": "What additional claim form is required for IHC-HEAL-107?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "IHC-HEAL-107",
+    "source_file": "health_indemnity/IHC-HEAL-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-188",
+    "question": "What is the original sample exclusion for IHC-HEAL-107?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "IHC-HEAL-107",
+    "source_file": "health_indemnity/IHC-HEAL-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-189",
+    "question": "Where should I submit a claim for OCL-HEAL-108?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "OCL-HEAL-108",
+    "source_file": "health_indemnity/OCL-HEAL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-190",
+    "question": "What is the claim acknowledgement target for OCL-HEAL-108?",
+    "expected_answer": "2 business days",
+    "doc_id": "OCL-HEAL-108",
+    "source_file": "health_indemnity/OCL-HEAL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-191",
+    "question": "What additional claim form is required for OCL-HEAL-108?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "OCL-HEAL-108",
+    "source_file": "health_indemnity/OCL-HEAL-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-192",
+    "question": "What is the original sample exclusion for OCL-HEAL-108?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "OCL-HEAL-108",
+    "source_file": "health_indemnity/OCL-HEAL-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-193",
+    "question": "Where should I submit a claim for SSI-HEAL-109?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "SSI-HEAL-109",
+    "source_file": "health_indemnity/SSI-HEAL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-194",
+    "question": "What is the claim acknowledgement target for SSI-HEAL-109?",
+    "expected_answer": "3 business days",
+    "doc_id": "SSI-HEAL-109",
+    "source_file": "health_indemnity/SSI-HEAL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-195",
+    "question": "What additional claim form is required for SSI-HEAL-109?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "SSI-HEAL-109",
+    "source_file": "health_indemnity/SSI-HEAL-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-196",
+    "question": "What is the original sample exclusion for SSI-HEAL-109?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "SSI-HEAL-109",
+    "source_file": "health_indemnity/SSI-HEAL-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-197",
+    "question": "Where should I submit a claim for CGF-HEAL-110?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "CGF-HEAL-110",
+    "source_file": "health_indemnity/CGF-HEAL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-198",
+    "question": "What is the claim acknowledgement target for CGF-HEAL-110?",
+    "expected_answer": "3 business days",
+    "doc_id": "CGF-HEAL-110",
+    "source_file": "health_indemnity/CGF-HEAL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-199",
+    "question": "What additional claim form is required for CGF-HEAL-110?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "CGF-HEAL-110",
+    "source_file": "health_indemnity/CGF-HEAL-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-200",
+    "question": "What is the original sample exclusion for CGF-HEAL-110?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "CGF-HEAL-110",
+    "source_file": "health_indemnity/CGF-HEAL-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-201",
+    "question": "Where should I submit a claim for SHA-CRIT-101?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "SHA-CRIT-101",
+    "source_file": "critical_illness/SHA-CRIT-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-202",
+    "question": "What is the claim acknowledgement target for SHA-CRIT-101?",
+    "expected_answer": "3 business days",
+    "doc_id": "SHA-CRIT-101",
+    "source_file": "critical_illness/SHA-CRIT-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-203",
+    "question": "What additional claim form is required for SHA-CRIT-101?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "SHA-CRIT-101",
+    "source_file": "critical_illness/SHA-CRIT-101.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-204",
+    "question": "What is the original sample exclusion for SHA-CRIT-101?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "SHA-CRIT-101",
+    "source_file": "critical_illness/SHA-CRIT-101.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-205",
+    "question": "Where should I submit a claim for BSL-CRIT-102?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "BSL-CRIT-102",
+    "source_file": "critical_illness/BSL-CRIT-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-206",
+    "question": "What is the claim acknowledgement target for BSL-CRIT-102?",
+    "expected_answer": "5 business days",
+    "doc_id": "BSL-CRIT-102",
+    "source_file": "critical_illness/BSL-CRIT-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-207",
+    "question": "What additional claim form is required for BSL-CRIT-102?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "BSL-CRIT-102",
+    "source_file": "critical_illness/BSL-CRIT-102.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-208",
+    "question": "What is the original sample exclusion for BSL-CRIT-102?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "BSL-CRIT-102",
+    "source_file": "critical_illness/BSL-CRIT-102.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-209",
+    "question": "Where should I submit a claim for OCL-CRIT-103?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "OCL-CRIT-103",
+    "source_file": "critical_illness/OCL-CRIT-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-210",
+    "question": "What is the claim acknowledgement target for OCL-CRIT-103?",
+    "expected_answer": "5 business days",
+    "doc_id": "OCL-CRIT-103",
+    "source_file": "critical_illness/OCL-CRIT-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-211",
+    "question": "What additional claim form is required for OCL-CRIT-103?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "OCL-CRIT-103",
+    "source_file": "critical_illness/OCL-CRIT-103.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-212",
+    "question": "What is the original sample exclusion for OCL-CRIT-103?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "OCL-CRIT-103",
+    "source_file": "critical_illness/OCL-CRIT-103.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-213",
+    "question": "Where should I submit a claim for SSI-CRIT-104?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "SSI-CRIT-104",
+    "source_file": "critical_illness/SSI-CRIT-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-214",
+    "question": "What is the claim acknowledgement target for SSI-CRIT-104?",
+    "expected_answer": "5 business days",
+    "doc_id": "SSI-CRIT-104",
+    "source_file": "critical_illness/SSI-CRIT-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-215",
+    "question": "What additional claim form is required for SSI-CRIT-104?",
+    "expected_answer": "claimant identity verification form",
+    "doc_id": "SSI-CRIT-104",
+    "source_file": "critical_illness/SSI-CRIT-104.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-216",
+    "question": "What is the original sample exclusion for SSI-CRIT-104?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "SSI-CRIT-104",
+    "source_file": "critical_illness/SSI-CRIT-104.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-217",
+    "question": "Where should I submit a claim for IHC-CRIT-105?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "IHC-CRIT-105",
+    "source_file": "critical_illness/IHC-CRIT-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-218",
+    "question": "What is the claim acknowledgement target for IHC-CRIT-105?",
+    "expected_answer": "2 business days",
+    "doc_id": "IHC-CRIT-105",
+    "source_file": "critical_illness/IHC-CRIT-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-219",
+    "question": "What additional claim form is required for IHC-CRIT-105?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "IHC-CRIT-105",
+    "source_file": "critical_illness/IHC-CRIT-105.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-220",
+    "question": "What is the original sample exclusion for IHC-CRIT-105?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "IHC-CRIT-105",
+    "source_file": "critical_illness/IHC-CRIT-105.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-221",
+    "question": "Where should I submit a claim for CGF-CRIT-106?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "CGF-CRIT-106",
+    "source_file": "critical_illness/CGF-CRIT-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-222",
+    "question": "What is the claim acknowledgement target for CGF-CRIT-106?",
+    "expected_answer": "2 business days",
+    "doc_id": "CGF-CRIT-106",
+    "source_file": "critical_illness/CGF-CRIT-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-223",
+    "question": "What additional claim form is required for CGF-CRIT-106?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "CGF-CRIT-106",
+    "source_file": "critical_illness/CGF-CRIT-106.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-224",
+    "question": "What is the original sample exclusion for CGF-CRIT-106?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "CGF-CRIT-106",
+    "source_file": "critical_illness/CGF-CRIT-106.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "held_out"
+  },
+  {
+    "id": "PDF-225",
+    "question": "Where should I submit a claim for HML-CRIT-107?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "HML-CRIT-107",
+    "source_file": "critical_illness/HML-CRIT-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-226",
+    "question": "What is the claim acknowledgement target for HML-CRIT-107?",
+    "expected_answer": "2 business days",
+    "doc_id": "HML-CRIT-107",
+    "source_file": "critical_illness/HML-CRIT-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-227",
+    "question": "What additional claim form is required for HML-CRIT-107?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "HML-CRIT-107",
+    "source_file": "critical_illness/HML-CRIT-107.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-228",
+    "question": "What is the original sample exclusion for HML-CRIT-107?",
+    "expected_answer": "pre-existing conditions diagnosed prior to policy inception during the waiting period",
+    "doc_id": "HML-CRIT-107",
+    "source_file": "critical_illness/HML-CRIT-107.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-229",
+    "question": "Where should I submit a claim for NTL-CRIT-108?",
+    "expected_answer": "secure claim portal",
+    "doc_id": "NTL-CRIT-108",
+    "source_file": "critical_illness/NTL-CRIT-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-230",
+    "question": "What is the claim acknowledgement target for NTL-CRIT-108?",
+    "expected_answer": "3 business days",
+    "doc_id": "NTL-CRIT-108",
+    "source_file": "critical_illness/NTL-CRIT-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-231",
+    "question": "What additional claim form is required for NTL-CRIT-108?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "NTL-CRIT-108",
+    "source_file": "critical_illness/NTL-CRIT-108.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-232",
+    "question": "What is the original sample exclusion for NTL-CRIT-108?",
+    "expected_answer": "self-inflicted harm within the first 12 policy months",
+    "doc_id": "NTL-CRIT-108",
+    "source_file": "critical_illness/NTL-CRIT-108.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-233",
+    "question": "Where should I submit a claim for VCA-CRIT-109?",
+    "expected_answer": "designated servicing branch",
+    "doc_id": "VCA-CRIT-109",
+    "source_file": "critical_illness/VCA-CRIT-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-234",
+    "question": "What is the claim acknowledgement target for VCA-CRIT-109?",
+    "expected_answer": "3 business days",
+    "doc_id": "VCA-CRIT-109",
+    "source_file": "critical_illness/VCA-CRIT-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-235",
+    "question": "What additional claim form is required for VCA-CRIT-109?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "VCA-CRIT-109",
+    "source_file": "critical_illness/VCA-CRIT-109.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-236",
+    "question": "What is the original sample exclusion for VCA-CRIT-109?",
+    "expected_answer": "cosmetic or elective procedures not medically necessary",
+    "doc_id": "VCA-CRIT-109",
+    "source_file": "critical_illness/VCA-CRIT-109.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  },
+  {
+    "id": "PDF-237",
+    "question": "Where should I submit a claim for AML-CRIT-110?",
+    "expected_answer": "registered claims mailbox",
+    "doc_id": "AML-CRIT-110",
+    "source_file": "critical_illness/AML-CRIT-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-238",
+    "question": "What is the claim acknowledgement target for AML-CRIT-110?",
+    "expected_answer": "3 business days",
+    "doc_id": "AML-CRIT-110",
+    "source_file": "critical_illness/AML-CRIT-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-239",
+    "question": "What additional claim form is required for AML-CRIT-110?",
+    "expected_answer": "signed claimant declaration",
+    "doc_id": "AML-CRIT-110",
+    "source_file": "critical_illness/AML-CRIT-110.pdf",
+    "primary_section": "Claim Settlement Process",
+    "page": 5,
+    "split": "development"
+  },
+  {
+    "id": "PDF-240",
+    "question": "What is the original sample exclusion for AML-CRIT-110?",
+    "expected_answer": "participation in unlawful or hazardous activities without prior disclosure",
+    "doc_id": "AML-CRIT-110",
+    "source_file": "critical_illness/AML-CRIT-110.pdf",
+    "primary_section": "Exclusions",
+    "page": 4,
+    "split": "development"
+  }
+]

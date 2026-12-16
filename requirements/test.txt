@@ -1,0 +1,6 @@
+-r maas.txt
+langchain-google-genai==4.2.0
+langchain-ollama==1.0.1
+langchain-openai==1.1.14
+pytest==9.0.3
+pytest-cov==7.0.0

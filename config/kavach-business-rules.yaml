@@ -1,0 +1,9 @@
+version: synthetic-rules-v1
+max_maturity_age: 85
+referral_coverage: 20000000
+quote_hours: 24
+proposal_days: 7
+payment_attempts: 3
+processing_seconds: 180
+max_steps: 30
+structured_retries: 2
