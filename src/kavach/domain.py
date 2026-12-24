@@ -31,6 +31,7 @@ class State(StrEnum):
     PROPOSAL_DRAFT = "PROPOSAL_DRAFT"
     UNDERWRITING_PENDING = "UNDERWRITING_PENDING"
     REVIEW_PENDING = "REVIEW_PENDING"
+    REVIEW_INFO_PENDING = "REVIEW_INFO_PENDING"
     PROPOSAL_INELIGIBLE = "PROPOSAL_INELIGIBLE"
     PROPOSAL_APPROVAL_PENDING = "PROPOSAL_APPROVAL_PENDING"
     PROPOSAL_APPROVED = "PROPOSAL_APPROVED"
@@ -104,6 +105,7 @@ class Product(Contract):
 class Nominee(Contract):
     name: str = Field(min_length=2, max_length=80, repr=False)
     share: Decimal = Field(gt=0, le=100, decimal_places=2)
+    relationship: str | None = Field(None, min_length=2, max_length=60, repr=False)
 
 
 class QuoteInput(Contract):
@@ -122,6 +124,16 @@ class QuoteInput(Contract):
         return value
 
 
+class IllustrationInputs(Contract):
+    payment_years: Term | None = None
+    health_cover: Literal["individual", "family"] | None = None
+    annual_contribution: Decimal | None = Field(None, gt=0, le=20_000_000, decimal_places=2)
+
+
+class IllustrativeQuoteInput(QuoteInput):
+    illustration: IllustrationInputs
+
+
 class ProposalInput(Contract):
     quote_id: Identifier
     nominees: tuple[Nominee, ...] = Field(max_length=5)
@@ -131,3 +143,23 @@ class ProposalInput(Contract):
     def validate_nominees(self) -> None:
         if not self.nominees or sum(nominee.share for nominee in self.nominees) != Decimal("100"):
             raise BusinessError("INVALID_NOMINEES", "Use one to five nominees totaling 100%.")
+
+
+class LifeProposalDetail(Contract):
+    category: Literal["pure_term", "endowment", "whole_life", "ulip"]
+
+
+class HealthProposalDetail(Contract):
+    category: Literal["health_indemnity"]
+    cover: Literal["individual"]
+
+
+class CriticalIllnessProposalDetail(Contract):
+    category: Literal["critical_illness"]
+
+
+class CategoryProposalInput(ProposalInput):
+    detail: Annotated[
+        LifeProposalDetail | HealthProposalDetail | CriticalIllnessProposalDetail,
+        Field(discriminator="category"),
+    ]

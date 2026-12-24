@@ -12,3 +12,80 @@ term_factors:
 annual_riders:
   accidental-death: "1500"
 monthly_factor: "1.0"
+
+# Quotation-only schedule. These are fictional training assumptions, not carrier rates.
+illustrative:
+  version: illustrative-rates-v1
+  term_factors: {10: "0.90", 15: "0.95", 20: "1.00", 25: "1.05", 30: "1.10", 40: "1.20"}
+  coverage_bands:
+    - {up_to: 5000000, factor: "1.00"}
+    - {up_to: 10000000, factor: "1.05"}
+    - {up_to: 20000000, factor: "1.10"}
+  strategies:
+    - {kind: pure_term, per_thousand: "2"}
+    - {kind: endowment, per_thousand: "18"}
+    - {kind: whole_life, per_thousand: "9"}
+    - {kind: ulip, per_thousand: "0.4", allocation_rate: "0.04", administration: "600", minimum_contribution: "12000", maximum_contribution: "2400000"}
+    - {kind: health_indemnity, per_thousand: "12", family_factor: "1.45"}
+    - {kind: critical_illness, per_thousand: "7"}
+  policies:
+    - {id: AML-CRIT-110, kind: critical_illness, coverage: 1000000, term_years: 40, payment_years: 40}
+    - {id: AML-ENDO-110, kind: endowment, coverage: 20000000, term_years: 10, payment_years: 10}
+    - {id: AML-HEAL-104, kind: health_indemnity, coverage: 5000000, term_years: 10, payment_years: 10}
+    - {id: AML-PURE-109, kind: pure_term, coverage: 1000000, term_years: 40, payment_years: 40}
+    - {id: AML-ULIP-110, kind: ulip, coverage: 20000000, term_years: 40, payment_years: 10}
+    - {id: AML-WHOL-102, kind: whole_life, coverage: 1000000, term_years: 20, payment_years: 20}
+    - {id: BSL-CRIT-102, kind: critical_illness, coverage: 5000000, term_years: 10, payment_years: 10}
+    - {id: BSL-ENDO-106, kind: endowment, coverage: 2500000, term_years: 25, payment_years: 15}
+    - {id: BSL-HEAL-103, kind: health_indemnity, coverage: 20000000, term_years: 20, payment_years: 20}
+    - {id: BSL-PURE-107, kind: pure_term, coverage: 2500000, term_years: 10, payment_years: 10}
+    - {id: BSL-ULIP-101, kind: ulip, coverage: 2500000, term_years: 20, payment_years: 10}
+    - {id: BSL-WHOL-103, kind: whole_life, coverage: 2500000, term_years: 10, payment_years: 10}
+    - {id: CGF-CRIT-106, kind: critical_illness, coverage: 2500000, term_years: 25, payment_years: 25}
+    - {id: CGF-ENDO-109, kind: endowment, coverage: 2500000, term_years: 20, payment_years: 15}
+    - {id: CGF-HEAL-110, kind: health_indemnity, coverage: 1000000, term_years: 20, payment_years: 20}
+    - {id: CGF-PURE-105, kind: pure_term, coverage: 10000000, term_years: 10, payment_years: 10}
+    - {id: CGF-ULIP-104, kind: ulip, coverage: 20000000, term_years: 30, payment_years: 10}
+    - {id: CGF-WHOL-101, kind: whole_life, coverage: 5000000, term_years: 25, payment_years: 20}
+    - {id: HML-CRIT-107, kind: critical_illness, coverage: 20000000, term_years: 40, payment_years: 40}
+    - {id: HML-ENDO-107, kind: endowment, coverage: 1000000, term_years: 30, payment_years: 15}
+    - {id: HML-HEAL-105, kind: health_indemnity, coverage: 20000000, term_years: 25, payment_years: 25}
+    - {id: HML-PURE-103, kind: pure_term, coverage: 10000000, term_years: 15, payment_years: 15}
+    - {id: HML-ULIP-105, kind: ulip, coverage: 5000000, term_years: 40, payment_years: 10}
+    - {id: HML-WHOL-109, kind: whole_life, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: IHC-CRIT-105, kind: critical_illness, coverage: 5000000, term_years: 10, payment_years: 10}
+    - {id: IHC-ENDO-104, kind: endowment, coverage: 20000000, term_years: 25, payment_years: 15}
+    - {id: IHC-HEAL-107, kind: health_indemnity, coverage: 10000000, term_years: 10, payment_years: 10}
+    - {id: IHC-PURE-101, kind: pure_term, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: IHC-ULIP-103, kind: ulip, coverage: 20000000, term_years: 10, payment_years: 10}
+    - {id: IHC-WHOL-107, kind: whole_life, coverage: 2500000, term_years: 10, payment_years: 10}
+    - {id: NTL-CRIT-108, kind: critical_illness, coverage: 1000000, term_years: 15, payment_years: 15}
+    - {id: NTL-ENDO-108, kind: endowment, coverage: 20000000, term_years: 30, payment_years: 15}
+    - {id: NTL-HEAL-101, kind: health_indemnity, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: NTL-PURE-106, kind: pure_term, coverage: 5000000, term_years: 30, payment_years: 30}
+    - {id: NTL-ULIP-109, kind: ulip, coverage: 1000000, term_years: 30, payment_years: 10}
+    - {id: NTL-WHOL-106, kind: whole_life, coverage: 10000000, term_years: 25, payment_years: 20}
+    - {id: OCL-CRIT-103, kind: critical_illness, coverage: 10000000, term_years: 40, payment_years: 40}
+    - {id: OCL-ENDO-102, kind: endowment, coverage: 20000000, term_years: 25, payment_years: 15}
+    - {id: OCL-HEAL-108, kind: health_indemnity, coverage: 5000000, term_years: 20, payment_years: 20}
+    - {id: OCL-PURE-108, kind: pure_term, coverage: 5000000, term_years: 15, payment_years: 15}
+    - {id: OCL-ULIP-108, kind: ulip, coverage: 5000000, term_years: 20, payment_years: 10}
+    - {id: OCL-WHOL-108, kind: whole_life, coverage: 5000000, term_years: 15, payment_years: 15}
+    - {id: SHA-CRIT-101, kind: critical_illness, coverage: 5000000, term_years: 15, payment_years: 15}
+    - {id: SHA-ENDO-103, kind: endowment, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: SHA-HEAL-106, kind: health_indemnity, coverage: 5000000, term_years: 15, payment_years: 15}
+    - {id: SHA-PURE-104, kind: pure_term, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: SHA-ULIP-107, kind: ulip, coverage: 1000000, term_years: 10, payment_years: 10}
+    - {id: SHA-WHOL-110, kind: whole_life, coverage: 2500000, term_years: 25, payment_years: 20}
+    - {id: SSI-CRIT-104, kind: critical_illness, coverage: 10000000, term_years: 15, payment_years: 15}
+    - {id: SSI-ENDO-101, kind: endowment, coverage: 2500000, term_years: 25, payment_years: 15}
+    - {id: SSI-HEAL-109, kind: health_indemnity, coverage: 1000000, term_years: 20, payment_years: 20}
+    - {id: SSI-PURE-102, kind: pure_term, coverage: 20000000, term_years: 40, payment_years: 40}
+    - {id: SSI-ULIP-106, kind: ulip, coverage: 10000000, term_years: 20, payment_years: 10}
+    - {id: SSI-WHOL-105, kind: whole_life, coverage: 2500000, term_years: 25, payment_years: 20}
+    - {id: VCA-CRIT-109, kind: critical_illness, coverage: 20000000, term_years: 40, payment_years: 40}
+    - {id: VCA-ENDO-105, kind: endowment, coverage: 1000000, term_years: 30, payment_years: 15}
+    - {id: VCA-HEAL-102, kind: health_indemnity, coverage: 10000000, term_years: 30, payment_years: 30}
+    - {id: VCA-PURE-110, kind: pure_term, coverage: 20000000, term_years: 40, payment_years: 40}
+    - {id: VCA-ULIP-102, kind: ulip, coverage: 10000000, term_years: 30, payment_years: 10}
+    - {id: VCA-WHOL-104, kind: whole_life, coverage: 10000000, term_years: 20, payment_years: 20}

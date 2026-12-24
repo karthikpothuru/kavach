@@ -487,7 +487,10 @@ class Orchestrator:
             "deterministic": data,
         }
         summary = self.model.structured(
-            "Summarize the sanitized insurance turns using only the canonical factual state.",
+            "Return the exact validated summary object in data.current. Copy its preferences "
+            "object including all nested fields, policy_ids in order, unresolved and outcome. "
+            "Preserve numbers, booleans and nulls exactly. Never use data.previous or new_turns "
+            "to override current facts. Do not add or infer any fields.",
             payload,
             Summary,
         )

@@ -204,6 +204,16 @@ def e2e_case(case, tmp, controller=Controller):
             assert response.component.kind != "ERROR_CARD", response.text
             return response
 
+        dispatch(
+            "profile",
+            {
+                "first_name": "Demo",
+                "last_name": "Customer",
+                "dob": date(2026 - age, 12, 16).isoformat(),
+                "phone": "9000000000",
+                "email": "demo@example.test",
+            },
+        )
         offer = app.enquiry.product(doc)
         answer = app.handle(
             token,
@@ -216,16 +226,6 @@ def e2e_case(case, tmp, controller=Controller):
         )
         assert doc in {citation.doc_id for citation in answer.citations}
         dispatch("select", {"product_id": doc, "product_version": offer.version})
-        dispatch(
-            "profile",
-            {
-                "first_name": "Demo",
-                "last_name": "Customer",
-                "dob": date(2026 - age, 12, 16).isoformat(),
-                "phone": "9000000000",
-                "email": "demo@example.test",
-            },
-        )
         quote = dispatch(
             "quote",
             {

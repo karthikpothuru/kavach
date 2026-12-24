@@ -42,8 +42,9 @@ def test_decimal_rounding_and_missing_rate():
     assert result.annual == Decimal("11000.00")
     assert result.installment == Decimal("916.67")
     assert result.expires_at == NOW + timedelta(hours=24)
-    with pytest.raises(BusinessError, match="no supported"):
+    with pytest.raises(BusinessError, match="Premium rates are unavailable") as missing_rate:
         price_quote(rates, rules, PRODUCT, INPUT, 61, NOW, "test-id")
+    assert missing_rate.value.code == "MISSING_RATE"
     with pytest.raises(BusinessError, match="supported pure-term"):
         price_quote(rates, rules, PRODUCT, INPUT.model_copy(update={"coverage": 100}), 35, NOW, "q")
 

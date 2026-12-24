@@ -11,6 +11,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 
+from insurance_poc.provider_metrics import record_retry
 from kavach.domain import BusinessError
 from kavach.routing import (
     AGENTS,
@@ -30,6 +31,7 @@ class Frame(TypedDict, total=False):
     workflow_id: str
     version: int
     text: str
+    catalogue_continuation: bool
     intent: Intent
     agent: Agent
     response: dict
@@ -48,9 +50,16 @@ class Invocation:
 def supervisor(state: Frame, advisor: Advisor | None, retries: int) -> Frame:
     text = state.get("text", "")
     local = classify(text) if text else Intent(state["intent"])
+    if state.get("catalogue_continuation") and local in {
+        Intent.CLARIFICATION,
+        Intent.GENERAL_ENQUIRY,
+    }:
+        local = Intent.POLICY_SEARCH
     recommendation = None
     if advisor and text and local in READ_ONLY:
-        for _ in range(1 + retries):
+        for attempt in range(1 + retries):
+            if attempt:
+                record_retry(attempt)
             try:
                 recommendation = Recommendation.model_validate(advisor(text))
                 break
@@ -130,11 +139,14 @@ class WorkflowGraphs:
     def config(self, thread_id: str) -> dict:
         return {"configurable": {"thread_id": thread_id}, "recursion_limit": self.steps}
 
-    def query(self, thread_id: str, event: TextRequest) -> dict:
-        return self.enquiry.invoke(
-            {"thread_id": thread_id, "event_id": event.event_id, "text": event.text},
-            self.config(thread_id),
+    def query(self, thread_id: str, event: TextRequest, *, continuation: bool = False) -> dict:
+        frame = Frame(
+            thread_id=thread_id,
+            event_id=event.event_id,
+            text=event.text,
+            catalogue_continuation=continuation,
         )
+        return self.enquiry.invoke(frame, self.config(thread_id))
 
     def close(self) -> None:
         self._close_connection()

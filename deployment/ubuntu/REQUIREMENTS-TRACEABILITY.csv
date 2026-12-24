@@ -1,0 +1,72 @@
+Phase,Scope,Verification,Target gate
+U00,Windows baseline and historical exceptions,RELEASE-MANIFEST.json,Check trusted hashes
+U01,Linux compatibility,COMPATIBILITY.md,22.04 preflight
+U02,MaaS TLS chat embeddings and ingestion,test_deployment.py,Approved live models
+U03,Pinned environments,install.sh and wheel SHA256SUMS,pip check
+U04,Local observability privacy outage,status.sh --probe and tests/kavach,Phoenix checklist
+U05,16 launch and recovery scripts,UBUNTU-DEPLOYMENT.md,Both portals
+U06,Six agents consent RAG underwriting D01 D08 payment servicing,run_regression.sh and run_golden_eval.sh,Owner checklist and three visual cases
+U07,Private credentials and reset recovery,UBUNTU-RECOVERY.md and MAAS-CREDENTIAL-ROTATION.md,Authorized snapshot restore
+U08,Handoff,REMOTE-MASTER-PROMPT.md,Operator review
+U09,Deterministic ZIPs,SHA256SUMS.txt,Trusted transfer
+U10,Conditional acceptance,PACKAGING-VALIDATION.md,Separate owner approval
+U06,critical_illness AML-CRIT-110,Q33-AML-CRIT-110 MP34-AML-CRIT-110-HAPPY MP34-AML-CRIT-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment AML-ENDO-110,Q33-AML-ENDO-110 MP34-AML-ENDO-110-HAPPY MP34-AML-ENDO-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity AML-HEAL-104,Q33-AML-HEAL-104 MP34-AML-HEAL-104-HAPPY MP34-AML-HEAL-104-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term AML-PURE-109,Q33-AML-PURE-109 MP34-AML-PURE-109-HAPPY MP34-AML-PURE-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip AML-ULIP-110,Q33-AML-ULIP-110 MP34-AML-ULIP-110-HAPPY MP34-AML-ULIP-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life AML-WHOL-102,Q33-AML-WHOL-102 MP34-AML-WHOL-102-HAPPY MP34-AML-WHOL-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness BSL-CRIT-102,Q33-BSL-CRIT-102 MP34-BSL-CRIT-102-HAPPY MP34-BSL-CRIT-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment BSL-ENDO-106,Q33-BSL-ENDO-106 MP34-BSL-ENDO-106-HAPPY MP34-BSL-ENDO-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity BSL-HEAL-103,Q33-BSL-HEAL-103 MP34-BSL-HEAL-103-HAPPY MP34-BSL-HEAL-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term BSL-PURE-107,Q33-BSL-PURE-107 MP34-BSL-PURE-107-HAPPY MP34-BSL-PURE-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip BSL-ULIP-101,Q33-BSL-ULIP-101 MP34-BSL-ULIP-101-HAPPY MP34-BSL-ULIP-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life BSL-WHOL-103,Q33-BSL-WHOL-103 MP34-BSL-WHOL-103-HAPPY MP34-BSL-WHOL-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness CGF-CRIT-106,Q33-CGF-CRIT-106 MP34-CGF-CRIT-106-HAPPY MP34-CGF-CRIT-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment CGF-ENDO-109,Q33-CGF-ENDO-109 MP34-CGF-ENDO-109-HAPPY MP34-CGF-ENDO-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity CGF-HEAL-110,Q33-CGF-HEAL-110 MP34-CGF-HEAL-110-HAPPY MP34-CGF-HEAL-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term CGF-PURE-105,Q33-CGF-PURE-105 MP34-CGF-PURE-105-HAPPY MP34-CGF-PURE-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip CGF-ULIP-104,Q33-CGF-ULIP-104 MP34-CGF-ULIP-104-HAPPY MP34-CGF-ULIP-104-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life CGF-WHOL-101,Q33-CGF-WHOL-101 MP34-CGF-WHOL-101-HAPPY MP34-CGF-WHOL-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness HML-CRIT-107,Q33-HML-CRIT-107 MP34-HML-CRIT-107-HAPPY MP34-HML-CRIT-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment HML-ENDO-107,Q33-HML-ENDO-107 MP34-HML-ENDO-107-HAPPY MP34-HML-ENDO-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity HML-HEAL-105,Q33-HML-HEAL-105 MP34-HML-HEAL-105-HAPPY MP34-HML-HEAL-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term HML-PURE-103,Q33-HML-PURE-103 MP34-HML-PURE-103-HAPPY MP34-HML-PURE-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip HML-ULIP-105,Q33-HML-ULIP-105 MP34-HML-ULIP-105-HAPPY MP34-HML-ULIP-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life HML-WHOL-109,Q33-HML-WHOL-109 MP34-HML-WHOL-109-HAPPY MP34-HML-WHOL-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness IHC-CRIT-105,Q33-IHC-CRIT-105 MP34-IHC-CRIT-105-HAPPY MP34-IHC-CRIT-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment IHC-ENDO-104,Q33-IHC-ENDO-104 MP34-IHC-ENDO-104-HAPPY MP34-IHC-ENDO-104-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity IHC-HEAL-107,Q33-IHC-HEAL-107 MP34-IHC-HEAL-107-HAPPY MP34-IHC-HEAL-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term IHC-PURE-101,Q33-IHC-PURE-101 MP34-IHC-PURE-101-HAPPY MP34-IHC-PURE-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip IHC-ULIP-103,Q33-IHC-ULIP-103 MP34-IHC-ULIP-103-HAPPY MP34-IHC-ULIP-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life IHC-WHOL-107,Q33-IHC-WHOL-107 MP34-IHC-WHOL-107-HAPPY MP34-IHC-WHOL-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness NTL-CRIT-108,Q33-NTL-CRIT-108 MP34-NTL-CRIT-108-HAPPY MP34-NTL-CRIT-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment NTL-ENDO-108,Q33-NTL-ENDO-108 MP34-NTL-ENDO-108-HAPPY MP34-NTL-ENDO-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity NTL-HEAL-101,Q33-NTL-HEAL-101 MP34-NTL-HEAL-101-HAPPY MP34-NTL-HEAL-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term NTL-PURE-106,Q33-NTL-PURE-106 MP34-NTL-PURE-106-HAPPY MP34-NTL-PURE-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip NTL-ULIP-109,Q33-NTL-ULIP-109 MP34-NTL-ULIP-109-HAPPY MP34-NTL-ULIP-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life NTL-WHOL-106,Q33-NTL-WHOL-106 MP34-NTL-WHOL-106-HAPPY MP34-NTL-WHOL-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness OCL-CRIT-103,Q33-OCL-CRIT-103 MP34-OCL-CRIT-103-HAPPY MP34-OCL-CRIT-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment OCL-ENDO-102,Q33-OCL-ENDO-102 MP34-OCL-ENDO-102-HAPPY MP34-OCL-ENDO-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity OCL-HEAL-108,Q33-OCL-HEAL-108 MP34-OCL-HEAL-108-HAPPY MP34-OCL-HEAL-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term OCL-PURE-108,Q33-OCL-PURE-108 MP34-OCL-PURE-108-HAPPY MP34-OCL-PURE-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip OCL-ULIP-108,Q33-OCL-ULIP-108 MP34-OCL-ULIP-108-HAPPY MP34-OCL-ULIP-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life OCL-WHOL-108,Q33-OCL-WHOL-108 MP34-OCL-WHOL-108-HAPPY MP34-OCL-WHOL-108-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness SHA-CRIT-101,Q33-SHA-CRIT-101 MP34-SHA-CRIT-101-HAPPY MP34-SHA-CRIT-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment SHA-ENDO-103,Q33-SHA-ENDO-103 MP34-SHA-ENDO-103-HAPPY MP34-SHA-ENDO-103-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity SHA-HEAL-106,Q33-SHA-HEAL-106 MP34-SHA-HEAL-106-HAPPY MP34-SHA-HEAL-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term SHA-PURE-104,Q33-SHA-PURE-104 MP34-SHA-PURE-104-HAPPY MP34-SHA-PURE-104-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip SHA-ULIP-107,Q33-SHA-ULIP-107 MP34-SHA-ULIP-107-HAPPY MP34-SHA-ULIP-107-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life SHA-WHOL-110,Q33-SHA-WHOL-110 MP34-SHA-WHOL-110-HAPPY MP34-SHA-WHOL-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness SSI-CRIT-104,Q33-SSI-CRIT-104 MP34-SSI-CRIT-104-HAPPY MP34-SSI-CRIT-104-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment SSI-ENDO-101,Q33-SSI-ENDO-101 MP34-SSI-ENDO-101-HAPPY MP34-SSI-ENDO-101-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity SSI-HEAL-109,Q33-SSI-HEAL-109 MP34-SSI-HEAL-109-HAPPY MP34-SSI-HEAL-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term SSI-PURE-102,Q33-SSI-PURE-102 MP34-SSI-PURE-102-HAPPY MP34-SSI-PURE-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip SSI-ULIP-106,Q33-SSI-ULIP-106 MP34-SSI-ULIP-106-HAPPY MP34-SSI-ULIP-106-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life SSI-WHOL-105,Q33-SSI-WHOL-105 MP34-SSI-WHOL-105-HAPPY MP34-SSI-WHOL-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,critical_illness VCA-CRIT-109,Q33-VCA-CRIT-109 MP34-VCA-CRIT-109-HAPPY MP34-VCA-CRIT-109-HARD_FAIL,Eligible synthetic lifecycle
+U06,endowment VCA-ENDO-105,Q33-VCA-ENDO-105 MP34-VCA-ENDO-105-HAPPY MP34-VCA-ENDO-105-HARD_FAIL,Eligible synthetic lifecycle
+U06,health_indemnity VCA-HEAL-102,Q33-VCA-HEAL-102 MP34-VCA-HEAL-102-HAPPY MP34-VCA-HEAL-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,pure_term VCA-PURE-110,Q33-VCA-PURE-110 MP34-VCA-PURE-110-HAPPY MP34-VCA-PURE-110-HARD_FAIL,Eligible synthetic lifecycle
+U06,ulip VCA-ULIP-102,Q33-VCA-ULIP-102 MP34-VCA-ULIP-102-HAPPY MP34-VCA-ULIP-102-HARD_FAIL,Eligible synthetic lifecycle
+U06,whole_life VCA-WHOL-104,Q33-VCA-WHOL-104 MP34-VCA-WHOL-104-HAPPY MP34-VCA-WHOL-104-HARD_FAIL,Eligible synthetic lifecycle

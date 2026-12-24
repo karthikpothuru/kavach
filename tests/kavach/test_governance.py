@@ -9,6 +9,7 @@ from kavach.domain import BusinessError
 from kavach.graph import Invocation, WorkflowGraphs
 from kavach.observability import TraceLog, metrics
 from kavach.routing import Agent, Intent
+from test_v31_onboarding import register
 
 
 def test_trace_never_persists_arbitrary_arguments(tmp_path):
@@ -37,6 +38,7 @@ def test_injection_and_tool_permissions(tmp_path):
     app = Controller(tmp_path / "app")
     thread, token = app.new_chat()
     try:
+        register(app, token, thread)
         answer = app.handle(
             token,
             thread,

@@ -8,3 +8,5 @@ data/synthetic_insurance_policies_manifest.csv -text
 /evals/reports export-ignore
 /scripts/*.sh text eol=lf
 /requirements/*.lock text eol=lf
+
+/deployment/ubuntu/*.sh text eol=lf

@@ -1,0 +1,8 @@
+# U01 Linux gaps and decisions
+Reviewed 211 files for platform literals, subprocess calls, permissions, temporary paths, case, locks and dependencies. No case collisions in the scanned set. Exclude legacy Windows launchers and the Edge-specific browser_closure helper. Existing browser scenario utilities remain for test imports. Dedicated LF Bash commands replace PowerShell. Resolve the historical workspace guard from the filesystem anchor and supply an absolute shared KAVACH_RUNTIME. ReportLab uses standard fonts. Verify rendering with the target PDF viewer.
+
+Linux uses fcntl locks, local SQLite, private temporary paths and process start times plus boot IDs. Use libc pidfd operations because some 3.13 distributions omit Python pidfd bindings. No unsafe PID-only fallback. Use separate local environments and configurable test parallelism. Linux Phoenix moves beside runtime, with a dedicated project and external integrations disabled.
+
+KAVACH declares Python >=3.11,<3.15 and Phoenix 23.2.0 declares >=3.11,<3.16. Bundle target is specifically Linux x86_64 CPython 3.13, glibc >=2.35. Retain kavach-ubuntu.lock and kavach-observability.lock. Phoenix hashes were resolved from the Windows versions excluding Windows-only requirements for manylinux 2.35. Wheels include native SQLite/vector, Arrow, ONNX, numerical, grpc and PDF dependencies. App and Phoenix pins must remain isolated. No Python 3.12 or Docker requirement.
+
+Ubuntu 24.04 WSL tested locally. Ubuntu 22.04 kernel policy, CPU support, session detachment, persistent storage, real TLS, live models, browser rendering, latency and reset recovery remain target checks.

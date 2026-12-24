@@ -13,6 +13,7 @@ import httpx
 
 from insurance_poc.config import Settings
 from insurance_poc.exceptions import ProviderError
+from insurance_poc.provider_metrics import record_provider
 from insurance_poc.guardrails import trusted_source_text
 
 LOG = logging.getLogger(__name__)
@@ -242,16 +243,22 @@ class MaaSChat:
         if schema and self.maas.json_mode:
             body["response_format"] = {"type": "json_object"}
         start = perf_counter()
-        response = self.transport.post("chat/completions", body)
+        try:
+            response = self.transport.post("chat/completions", body)
+        except ProviderError:
+            record_provider("maas", self.model_name, (perf_counter() - start) * 1000, failed=True)
+            raise
         usage = response.get("usage")
         counts = {
             key: usage[key]
             for key in ("prompt_tokens", "completion_tokens", "total_tokens")
             if isinstance(usage, dict) and type(usage.get(key)) is int
         }
+        latency = (perf_counter() - start) * 1000
+        record_provider("maas", self.model_name, latency, counts if self.capture_tokens else None)
         LOG.info(
             "language_model provider=maas latency_ms=%.2f tokens=%s",
-            (perf_counter() - start) * 1000,
+            latency,
             counts if self.capture_tokens else None,
         )
         try:

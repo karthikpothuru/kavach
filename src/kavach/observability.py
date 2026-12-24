@@ -3,6 +3,8 @@
 import hashlib
 import json
 import re
+from contextlib import nullcontext
+from functools import partial
 from pathlib import Path
 from statistics import median
 from threading import RLock
@@ -10,8 +12,26 @@ from typing import Literal
 
 from pydantic import Field
 
+from insurance_poc.provider_metrics import provider_measurements
 from kavach.domain import Contract
 from kavach.repository import unique_id, utc_now
+from kavach.telemetry import (
+    AGENTS,
+    EVENTS,
+    GATES,
+    MEASURES,
+    MODELS,
+    NODES,
+    OUTCOMES,
+    PROVIDERS,
+    STATES,
+    STATUSES,
+    NoTelemetry,
+    Observation,
+    dimension,
+    measurement,
+)
+from kavach.trace_lineage import lookup
 
 EventType = Literal[
     "route_selected",
@@ -21,6 +41,7 @@ EventType = Literal[
     "tool_end",
     "retrieval",
     "rule_result",
+    "quote_rating",
     "transition",
     "checkpoint",
     "interrupt",
@@ -31,9 +52,11 @@ EventType = Literal[
     "issuance",
     "guardrail",
     "retry",
+    "servicing",
     "error",
 ]
 ENUM_FIELDS = {
+    "rating_strategy", "rate_schedule", "rule_id", "rule_status", "rule_reason",
     "intent",
     "previous_state",
     "state",
@@ -41,14 +64,23 @@ ENUM_FIELDS = {
     "gate",
     "component",
     "payment_status",
+    "explanation_source",
+    "evidence_source",
+    "invalidation",
 }
 NUMERIC_FIELDS = {
+    "installment_paise", "min_coverage",
     "results",
     "attempt",
     "active_ms",
     "human_wait_ms",
     "proposal_version",
     "rule_count",
+    "preference_version",
+    "selection_version",
+    "considered",
+    "missing",
+    "review_round",
 }
 
 
@@ -101,10 +133,112 @@ class TraceEvent(Contract):
 
 
 class TraceLog:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, telemetry=None, database=None):
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
         self.lock = RLock()
+        self.telemetry = NoTelemetry() if telemetry is None else telemetry
+        self.lineage = database.resolve().as_uri() + "?mode=ro" if database else None
+
+    def capture_provider(self, thread, workflow):
+        if not self.telemetry.enabled:
+            return nullcontext()
+        return provider_measurements(partial(self._provider, thread, workflow))
+
+    def _provider(self, thread, workflow, provider, model, duration, total, failed, event="provider", attempt=None):
+        if event != "provider" and not getattr(self.telemetry, "local_only", False):
+            event = "provider" if event == "timeout" else None
+        self._external(
+            thread,
+            workflow,
+            "enquiry",
+            "model",
+            event,
+            "failed" if failed else "ok",
+            duration,
+            {"attempt": attempt},
+            provider=provider,
+            model=model,
+            provider_tokens=total,
+        )
+
+    def _external(
+        self,
+        thread,
+        workflow,
+        agent,
+        node,
+        event,
+        status,
+        duration,
+        attributes,
+        *,
+        provider=None,
+        model=None,
+        provider_tokens=None,
+    ):
+        if not (
+            self.telemetry.enabled
+            and self.lineage
+            and event in EVENTS
+            and agent in AGENTS
+            and node in NODES
+            and status in STATUSES
+        ):
+            return
+        try:
+            if event in {"checkpoint", "retry", "quote_rating", "guardrail"} and not getattr(self.telemetry, "local_only", False):
+                return
+            reference = lookup(self.lineage, thread, workflow)
+            if reference is None:
+                return
+            outcome = attributes.get("outcome")
+            state = attributes.get("state")
+            gate = attributes.get("gate")
+            measurements = {
+                key: number
+                for key in MEASURES
+                if (number := measurement(attributes.get(key))) is not None
+            }
+            if measurement(provider_tokens) is not None:
+                measurements["provider_tokens"] = provider_tokens
+            if event == "retrieval" and isinstance(attributes.get("filters"), list):
+                measurements["filter_count"] = len(attributes["filters"])
+            scores = attributes.get("scores", ())
+            documents = tuple(
+                (doc, scores[i] if i < len(scores) else None)
+                for i, doc in enumerate(attributes.get("source_ids", ())[:5])
+            )
+            self.telemetry.emit(
+                Observation(
+                    reference,
+                    str(agent),
+                    str(node),
+                    str(event),
+                    str(status),
+                    duration_ms=measurement(duration),
+                    outcome=str(outcome)
+                    if isinstance(outcome, str) and outcome in OUTCOMES
+                    else None,
+                    state=str(state) if isinstance(state, str) and state in STATES else None,
+                    gate=str(gate) if isinstance(gate, str) and gate in GATES else None,
+                    provider=provider if dimension(provider, PROVIDERS) else None,
+                    model=model if dimension(model, MODELS) else None,
+                    measures=tuple(measurements.items()),
+                    documents=documents,
+                    version=attributes.get("rate_schedule") or attributes.get("ruleset"),
+                    payment=attributes.get("payment_status"),
+                )
+            )
+        except Exception:
+            # Optional export must have no effect on the app or its local audit.
+            return
+
+    def close(self):
+        try:
+            self.telemetry.close()
+        except Exception:
+            return
 
     def event(
         self,
@@ -141,6 +275,7 @@ class TraceLog:
         )
         with self.lock, self.path.open("a", encoding="utf-8", newline="\n") as output:
             output.write(entry.model_dump_json() + "\n")
+        self._external(thread, workflow, agent, node, event_type, status, duration, attributes)
 
     def thread_events(self, thread: str) -> list[TraceEvent]:
         target = opaque(thread)

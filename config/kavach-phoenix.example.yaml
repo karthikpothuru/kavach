@@ -1,0 +1,7 @@
+observability:
+  provider: phoenix
+  enabled: true
+  capacity: 256
+  max_bytes: 1048576
+  files: 3
+  endpoint: http://127.0.0.1:6006/v1/traces

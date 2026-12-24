@@ -183,3 +183,25 @@ def test_configured_memory_disabled_and_logical_session_conflict(config):
     finally:
         first.close_application()
         second.close_application()
+
+
+def test_v350_live_summary_missing_preferences_is_never_saved(app, onboard, monkeypatch):
+    """Reproduce the Ollama mismatch without accepting an incomplete model response."""
+    onboard(SEARCH)
+    assert app.session.requirements and app.session.requirements.term == 40
+    previous = app.session.checkpoint
+    original = app.orchestrator.model.structured
+
+    def missing_preferences(task, payload, schema):
+        value = original(task, payload, schema)
+        if schema is Summary:
+            assert payload["current"]["preferences"]["term"] == 40
+            return value.model_copy(update={"preferences": None})
+        return value
+
+    monkeypatch.setattr(app.orchestrator.model, "structured", missing_preferences)
+    with pytest.raises(ProviderError, match="validated session facts"):
+        app.orchestrator.summary(app.session)
+    assert not app._summarize(app.session)
+    assert app.session.checkpoint == previous
+    assert app.memory.latest("") == previous

@@ -17,7 +17,7 @@ ALIASES = {
     "whole_life": ("whole life",),
     "ulip": ("ulip", "unit linked"),
     "money_back": ("money back",),
-    "health_indemnity": ("health indemnity", "health insurance", "medical insurance"),
+    "health_indemnity": ("health indemnity", "indemnity health", "health insurance", "medical insurance"),
     "critical_illness": ("critical illness",),
     "personal_accident": ("personal accident",),
 }

@@ -8,11 +8,12 @@ from time import perf_counter
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from pydantic import Field
 
 from kavach.actions import BusinessActions, CommandInput, workflow_result
 from kavach.domain import BusinessError, Contract, Product, ProposalInput, State
 from kavach.observability import TraceLog
-from kavach.proposal import Quote, current_quote, proposal_snapshot
+from kavach.proposal import CategoryProposalSnapshot, Quote, current_quote, proposal_snapshot
 from kavach.settings import Rates, Rules
 
 LOG = logging.getLogger(__name__)
@@ -44,6 +45,7 @@ class Decision(Contract):
     outcome: Outcome
     ruleset: str
     results: tuple[RuleResult, ...]
+    quote: Quote | None = Field(None, exclude_if=lambda value: value is None)
 
 
 class RiskFrame(TypedDict, total=False):
@@ -69,22 +71,51 @@ def check(id_: str, permitted: bool, reason: str, **evidence) -> RuleResult:
 def age_rules(frame: RiskFrame, rules: Rules) -> list[RuleResult]:
     age = frame["quote"].age
     maturity = age + frame["quote"].request.term_years
-    return [
+    checks = [
         check("UW-R01", 18 <= age <= 60, "ENTRY_AGE", age=age),
-        check(
+        check("UW-R06", age >= 0, "PROFILE_VALIDATION"),
+    ]
+    if frame["product"].policy_type == "pure_term":
+        checks.insert(1, check(
             "UW-R02",
             maturity <= rules.max_maturity_age,
             "MATURITY_AGE",
             maturity_age=maturity,
             limit=rules.max_maturity_age,
-        ),
-        check("UW-R06", age >= 0, "PROFILE_VALIDATION"),
-    ]
+        ))
+    return checks
 
 
 def product_rules(frame: RiskFrame, rates: Rates, rules: Rules) -> list[RuleResult]:
     product, quote = frame["product"], frame["quote"]
     query = quote.request
+    proposal = frame["proposal"] if "proposal" in frame else None
+    if isinstance(proposal, CategoryProposalSnapshot):
+        capability = proposal.capability
+        rating = quote.rating
+        checks = [
+            check("UW-R03", product.policy_type == capability.kind == proposal.detail.category
+                  and product.doc_id == query.product_id == capability.policy_id
+                  and product.version == query.product_version == capability.catalogue_version
+                  and product.coverage == query.coverage == capability.coverage,
+                  "CATALOGUE_UNSUPPORTED", source=capability.source_ref),
+            check("UW-R04", rating is not None and query.term_years == product.term_years == capability.term_years
+                  and rating.payment_years == capability.payment_years, "TERM_UNSUPPORTED"),
+            check("UW-R08", set(query.riders) <= set(product.riders) & rates.annual_riders.keys(), "RIDER_UNSUPPORTED"),
+            check("UW-R10", rating is not None and rating.strategy == capability.kind and proposal.quote == quote
+                  and quote.rate_version == capability.rate_version and quote.rule_version == rules.version
+                  and rates.illustrative is not None and rates.illustrative.version == quote.rate_version,
+                  "RULESET_UNAVAILABLE", rate_version=quote.rate_version),
+        ]
+        if capability.kind == "whole_life":
+            checks.append(check("UW-R11", proposal.coverage_end is not None, "COVERAGE_END_MISSING"))
+        if capability.kind == "health_indemnity":
+            checks.append(check("UW-R12", rating is not None and rating.health_cover == "individual" and quote.validity_years == 1, "INDIVIDUAL_REQUIRED"))
+        if capability.kind == "ulip":
+            checks.append(check("UW-R13", rating is not None and rating.annual_contribution == quote.annual
+                                and rating.annual_net_investment is not None and rating.annual_net_investment > 0,
+                                "CONTRIBUTION_UNSUPPORTED"))
+        return checks
     return [
         check(
             "UW-R03",
@@ -116,7 +147,9 @@ def product_rules(frame: RiskFrame, rates: Rates, rules: Rules) -> list[RuleResu
 
 def declaration_rules(frame: RiskFrame, rules: Rules) -> list[RuleResult]:
     proposal = frame["proposal"]
-    if not proposal.nominees:
+    if isinstance(proposal, CategoryProposalSnapshot) and proposal.capability.kind in {"health_indemnity", "critical_illness"}:
+        nominees = check("UW-R05", not proposal.nominees, "INSURED_CONFIGURATION")
+    elif not proposal.nominees:
         nominees = RuleResult(id="UW-R05", status=RuleStatus.MISSING, reason="NOMINEES_MISSING")
     else:
         try:
@@ -126,7 +159,9 @@ def declaration_rules(frame: RiskFrame, rules: Rules) -> list[RuleResult]:
         else:
             nominees = check("UW-R05", True, "NOMINEE_SHARES")
     declarations = check("UW-R07", proposal.declarations_confirmed is True, "DECLARATIONS_DECLINED")
-    if proposal.declarations_confirmed is None or proposal.requires_review is None:
+    if proposal.declarations_confirmed is None or (
+        proposal.requires_review is None and (not isinstance(proposal, CategoryProposalSnapshot) or proposal.declarations_confirmed)
+    ):
         declarations = RuleResult(
             id="UW-R07", status=RuleStatus.MISSING, reason="DECLARATIONS_MISSING"
         )
@@ -187,11 +222,15 @@ def compile_risk_graph(
                     "underwriting",
                     name,
                     "node_end",
-                    "ok",
+                    "failed" if any(rule.status == RuleStatus.ERROR for rule in results) else "ok",
                     workflow=workflow,
                     duration=(perf_counter() - start) * 1000,
                     rule_count=len(results),
                 )
+                for rule in results:
+                    trace.event(thread, correlation, "underwriting", name, "rule_result",
+                                "failed" if rule.status == RuleStatus.ERROR else "ok", workflow=workflow,
+                                rule_id=rule.id.replace("-", "_"), rule_status=rule.status, rule_reason=rule.reason)
             return {name: results}
 
         return operation
@@ -209,7 +248,11 @@ def compile_risk_graph(
             outcome = Outcome.REFER_FOR_REVIEW
         else:
             outcome = Outcome.ELIGIBLE
-        return {"decision": Decision(outcome=outcome, ruleset=rules.version, results=results)}
+        proposal = frame["proposal"]
+        versioned = isinstance(proposal, CategoryProposalSnapshot)
+        return {"decision": Decision(outcome=outcome, results=results,
+            ruleset=proposal.capability.underwriting_version if versioned else rules.version,
+            quote=frame["quote"] if versioned else None)}
 
     graph = StateGraph(RiskFrame)
     graph.add_node("fan_out", lambda _: {})
@@ -246,7 +289,17 @@ class Underwriting:
             if not row["expires_at"] or datetime.fromisoformat(row["expires_at"]) <= now:
                 raise BusinessError("PROPOSAL_EXPIRED", "The current proposal has expired.")
             proposal, quote_record = proposal_snapshot(database, row)
-            current_quote(database, row, quote_record["id"], owner, now)
+            current_quote(database, row, quote_record["id"], owner, now,
+                          allow_illustration=isinstance(proposal, CategoryProposalSnapshot))
+            previous = database.execute(
+                "SELECT decision FROM underwriting WHERE workflow_id=? AND version=?",
+                (row["id"], row["version"]),
+            ).fetchone()
+            if previous:
+                decision = Decision.model_validate_json(previous["decision"])
+                if decision.outcome != Outcome.NEEDS_INFORMATION:
+                    raise BusinessError("STALE_VERSION", "Prepare a new version before reassessment.")
+                return {**workflow_result(row), "underwriting": decision.model_dump(mode="json")}
             quote = Quote.model_validate_json(quote_record["breakdown"])
             product_row = database.execute(
                 "SELECT data FROM products WHERE id=? AND version=?",

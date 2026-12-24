@@ -1,0 +1,27 @@
+application:
+  environment: development
+llm:
+  provider: maas
+  model: configure-approved-chat-model
+  timeout_seconds: 55
+  max_retries: 1
+embedding:
+  provider: maas
+  model: configure-approved-embedding-model
+  dimensions: auto
+  batch_size: 8
+  normalize_embeddings: true
+  timeout_seconds: 30
+maas:
+  base_url: https://approved-maas.example/v1
+  verify_ssl: true
+  ca_bundle: null
+  connect_timeout_seconds: 5
+  embedding_max_retries: 2
+  send_temperature: false
+  json_mode: true
+vector_store:
+  provider: chroma
+  storage_mode: memory
+ingestion:
+  source: csv

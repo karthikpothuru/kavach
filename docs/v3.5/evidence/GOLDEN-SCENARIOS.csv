@@ -1,0 +1,31 @@
+id,area,preconditions,action,expected,status
+C35-G01,Registration,New eligible profile,Register once,Up to five grounded eligible recommendations; no duplicate customer,PASS
+C35-G02,Registration,Returning authorized profile,Resume then search,Profile reused; no other customer data,PASS
+C35-G03,Search,Registered customer,please share policy based on my profile,Grounded recommendations without mandatory type,PASS
+C35-G04,Search,Registered customer,ulip,Contextual ULIP results; capability computed from B rules,PASS
+C35-G05,Search,Registered customer,Show pure term insurance policies for 20 years.,Exact term constraints; no-match only if catalogue confirms,PASS
+C35-G06,Search,Registered customer,"pure term insurance with 20,00,000 premium; for 20 years",Clarify premium versus cover and frequency; retain term,PASS
+C35-G07,Search,Pending review,Show me eligible pure term insurance policies with a sum assured of 20 lakh and a policy term of 20 years.,Read-only catalogue search; review unchanged,PASS
+C35-G08,Search,Issued policy,looking for pure_term policy with 2 crore benifit,New independent search journey; no servicing misroute,PASS
+C35-G09,Quote,NTL-PURE-106 eligible fixture,Select and quote,Correct support label and approved rate oracle,PASS
+C35-G10,Quote,CGF-PURE-105 eligible fixture,Select and quote,Only approved B configuration yields quote,PASS
+C35-G11,Quote,Unsupported rate combination,Select and quote,Readable rejection; no fabricated rate,PASS
+C35-G12,Quote,Ineligible customer,Select known product,Not eligible; direct API also blocked,PASS
+C35-G13,Quote,Incomplete supported configuration,Select policy,"Additional details required, not enquiry-only",PASS
+C35-G14,Lifecycle,Pure-term eligible fixture,Complete purchase,"Three approvals, one payment, issued record and correct PDF",PASS
+C35-G15,Lifecycle,Whole-life eligible fixture,Complete purchase,"Approved date and coverage rules, three approvals",PASS
+C35-G16,Lifecycle,Endowment eligible fixture if verified B category,Complete purchase,Approved maturity and premium fields; verify actual category inventory,PASS
+C35-G17,Lifecycle,ULIP eligible fixture,Complete purchase,Approved contribution and charges; no invented returns,PASS
+C35-G18,Lifecycle,Health eligible fixture,Complete purchase,Approved health inputs and certificate contract,PASS
+C35-G19,Lifecycle,Critical illness eligible fixture if verified B category,Complete purchase,Approved category rule and certificate; verify actual category inventory,PASS
+C35-G20,Review,Referral pending,Reviewer approve then customer approves,Separate review and customer approvals,PASS
+C35-G21,Review,Referral pending,Reject with remarks,No payment; owner sees safe reason,PASS
+C35-G22,Review,Referral pending,"Request information, owner replies, reviewer decides",Versioned resubmission; no stale approval,PASS
+C35-G23,Review,Pending request in two reviewer browser sessions,Submit conflicting decisions,Exactly one valid decision; stale action blocked,PASS
+C35-G24,Recovery,Payment success before issuance failure,Restart and resume,Exactly one payment and issued record,PASS
+C35-G25,Recovery,Pending review across both app restarts,Restart both apps; reviewer decides,"Durable correct transition, no duplicate resume",PASS
+C35-G26,Journey,First policy issued,Buy another category then view My policies,Two distinct payments and immutable first record/PDF,PASS
+C35-G27,Journey,Approved proposal before purchase,Search then explicitly replace,Fresh quote/proposal; old approvals invalidated,PASS
+C35-G28,Servicing,Owner has two policies,Ask wording then select policy,Grounded answer tied to selected issued record,PASS
+C35-G29,Privacy,Tracing disabled and enabled with fake exporter,Execute same workflow and inject PII canary,No raw/PII/secret serialized or egress; decisions unchanged,PASS
+C35-G30,Authorization,Unauthorized session and stale gate,"Attempt review, payment, certificate access","Denied, no state mutation or disclosure",PASS

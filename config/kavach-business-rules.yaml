@@ -7,3 +7,69 @@ payment_attempts: 3
 processing_seconds: 180
 max_steps: 30
 structured_retries: 2
+lifecycle:
+  version: lifecycle-v2
+  categories:
+    - {kind: pure_term, proposal: pure-term-v1, underwriting: pure-term-v1, certificate: pure-term-v1}
+    - {kind: endowment, proposal: endowment-v1, underwriting: endowment-v1, certificate: endowment-v1}
+    - {kind: whole_life, proposal: whole-life-v1, underwriting: whole-life-v1, certificate: whole-life-v1}
+    - {kind: ulip, proposal: ulip-v1, underwriting: ulip-v1, certificate: ulip-v1}
+    - {kind: health_indemnity, proposal: health-indemnity-v1, underwriting: health-indemnity-v1, certificate: health-indemnity-v1}
+    - {kind: critical_illness, proposal: critical-illness-v1, underwriting: critical-illness-v1, certificate: critical-illness-v1}
+  purchase_policies:
+    - AML-CRIT-110
+    - AML-ENDO-110
+    - AML-HEAL-104
+    - AML-ULIP-110
+    - AML-WHOL-102
+    - BSL-CRIT-102
+    - BSL-ENDO-106
+    - BSL-HEAL-103
+    - BSL-PURE-107
+    - BSL-ULIP-101
+    - BSL-WHOL-103
+    - CGF-CRIT-106
+    - CGF-ENDO-109
+    - CGF-HEAL-110
+    - CGF-PURE-105
+    - CGF-ULIP-104
+    - CGF-WHOL-101
+    - HML-CRIT-107
+    - HML-ENDO-107
+    - HML-HEAL-105
+    - HML-PURE-103
+    - HML-ULIP-105
+    - HML-WHOL-109
+    - IHC-CRIT-105
+    - IHC-ENDO-104
+    - IHC-HEAL-107
+    - IHC-PURE-101
+    - IHC-ULIP-103
+    - IHC-WHOL-107
+    - NTL-CRIT-108
+    - NTL-ENDO-108
+    - NTL-HEAL-101
+    - NTL-ULIP-109
+    - NTL-WHOL-106
+    - OCL-CRIT-103
+    - OCL-ENDO-102
+    - OCL-HEAL-108
+    - OCL-PURE-108
+    - OCL-ULIP-108
+    - OCL-WHOL-108
+    - SHA-CRIT-101
+    - SHA-ENDO-103
+    - SHA-HEAL-106
+    - SHA-PURE-104
+    - SHA-ULIP-107
+    - SHA-WHOL-110
+    - SSI-CRIT-104
+    - SSI-ENDO-101
+    - SSI-HEAL-109
+    - SSI-ULIP-106
+    - SSI-WHOL-105
+    - VCA-CRIT-109
+    - VCA-ENDO-105
+    - VCA-HEAL-102
+    - VCA-ULIP-102
+    - VCA-WHOL-104

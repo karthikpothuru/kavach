@@ -7,12 +7,14 @@ from typing import Literal
 from pydantic import Field
 
 from insurance_poc.guardrails import trusted_source_text
+from insurance_poc.rag.requirements import numerical_fragment, policy_types
 from kavach.domain import BusinessError, Contract, Identifier
 
 
 class Intent(StrEnum):
     GENERAL_ENQUIRY = "GENERAL_ENQUIRY"
     POLICY_SEARCH = "POLICY_SEARCH"
+    POLICY_RECOMMENDATION = "POLICY_RECOMMENDATION"
     POLICY_COMPARE = "POLICY_COMPARE"
     POLICY_SELECT = "POLICY_SELECT"
     PROFILE_CREATE = "PROFILE_CREATE"
@@ -46,6 +48,7 @@ class Recommendation(Contract):
 AGENTS = {
     Intent.GENERAL_ENQUIRY: Agent.ENQUIRY,
     Intent.POLICY_SEARCH: Agent.ENQUIRY,
+    Intent.POLICY_RECOMMENDATION: Agent.ENQUIRY,
     Intent.POLICY_COMPARE: Agent.ENQUIRY,
     Intent.POLICY_SELECT: Agent.PROPOSAL,
     Intent.PROFILE_CREATE: Agent.PROPOSAL,
@@ -67,6 +70,7 @@ READ_ONLY = frozenset(
     {
         Intent.GENERAL_ENQUIRY,
         Intent.POLICY_SEARCH,
+        Intent.POLICY_RECOMMENDATION,
         Intent.POLICY_COMPARE,
         Intent.POLICY_SERVICING,
     }
@@ -101,18 +105,56 @@ COMMANDS = [
         r"\b(?:select|choose) (?:the |a )?(?:policy|product|[a-z]{3}-[a-z]{4}-\d{3})\b",
         Intent.POLICY_SELECT,
     ),
-    (r"\b(?:underwriting|eligible|eligibility|review status)\b", Intent.UNDERWRITING_QUERY),
-    (r"\b(?:buy|purchase|authorize payment|pay now|proceed to payment)\b", Intent.PURCHASE_REQUEST),
+    (
+        r"\b(?:buy|purchase|approve|authorize payment|pay now|proceed to payment|confirm consent)\b",
+        Intent.PURCHASE_REQUEST,
+    ),
     (r"\b(?:compare|versus|vs\.?|difference between)\b", Intent.POLICY_COMPARE),
+    (
+        r"\b(?:underwriting|review status|my eligibility|proposal eligibility|(?:my|the|this) proposal eligible)\b",
+        Intent.UNDERWRITING_QUERY,
+    ),
     (r"\b(?:search|show|find|list|looking for)\b", Intent.POLICY_SEARCH),
+    (
+        r"\b(?:recommend(?:ations?)?|suggest(?:ions?)?|assess my needs|alternatives?)\b",
+        Intent.POLICY_RECOMMENDATION,
+    ),
 ]
 PATTERNS = [(re.compile(pattern, re.I), intent) for pattern, intent in COMMANDS]
+
+
+PROFILE_SUITABILITY = re.compile(
+    r"\b(?:suited to|suitable for|based on|fit(?:s)?|match(?:es)?)\s+"
+    r"(?:my\s+)?(?:profile|needs|me)\b|"
+    r"\b(?:recommend|suggest)\s+(?:some\s+)?(?:suitable|appropriate)\b",
+    re.I,
+)
+SEARCH_EDIT = re.compile(r"\b(?:increase|decrease|raise|lower|change|adjust|update)\b", re.I)
+
+
+def normalize_search(text: str) -> str:
+    text = re.sub(r"\blife\s+(?:coverage|cover)\b", "life insurance", text, flags=re.I)
+    text = re.sub(r"(?<=\d)\s*cr\b", " crore", text, flags=re.I)
+    text = re.sub(r"(?<=\d)\s*lacs?\b", " lakh", text, flags=re.I)
+    return re.sub(r"(?<=\d)\s*l\b", " lakh", text, flags=re.I)
+
+
+def explicit_catalogue_scope(text: str) -> bool:
+    return bool(policy_types(text.casefold()) or re.search(
+        r"\b(?:life insurance|health|general insurance)\b", text, re.I,
+    ))
 
 
 class TextRequest(Contract):
     kind: Literal["text"] = "text"
     event_id: Identifier
     text: str = Field(min_length=1, max_length=2000, repr=False)
+    selected_policy: Identifier | None = None
+
+    def replay_input(self) -> str:
+        return self.model_dump_json(
+            exclude={"selected_policy"} if self.selected_policy is None else None
+        )
 
 
 def classify(text: str) -> Intent:
@@ -123,6 +165,12 @@ def classify(text: str) -> Intent:
     for pattern, intent in PATTERNS:
         if pattern.search(text):
             return intent
+    search = normalize_search(text)
+    if not re.match(r"\s*(?:what is|what are|define|explain)\b",search,re.I) and (
+        explicit_catalogue_scope(search) and re.search(r"\b(?:insurance|cover|coverage|family|plan|plans)\b|\d",search,re.I)
+        or SEARCH_EDIT.search(search) and numerical_fragment(search)
+    ):
+        return Intent.POLICY_SEARCH
     if "?" in text or re.search(
         r"\b(policy|coverage|insurance|term|grace|exclusion)\b", text, re.I
     ):

@@ -6,11 +6,12 @@ from pydantic import Field, JsonValue, TypeAdapter
 
 from kavach.actions import CommandInput
 from kavach.approvals import GateEvent
-from kavach.domain import Contract, CustomerInput, Identifier, ProposalInput, QuoteInput
+from kavach.domain import CategoryProposalInput, IllustrativeQuoteInput, Contract, CustomerInput, Identifier, ProposalInput, QuoteInput
 from kavach.enquiry import Citation
 from kavach.proposal import ProfileEdit, ProfileLink, Selection
 from kavach.purchase import PayInput
 from kavach.routing import Agent, TextRequest
+from kavach.review_information import Information
 
 
 class TextCard(Contract):
@@ -18,8 +19,9 @@ class TextCard(Contract):
 
 
 class ProductCard(Contract):
-    kind: Literal["POLICY_CARDS", "COMPARISON_TABLE"]
+    kind: Literal["POLICY_CARDS", "COMPARISON_TABLE", "RECOMMENDATIONS"]
     products: list[dict[str, JsonValue]]
+    result_version: int | None = None
 
 
 class FormCard(Contract):
@@ -35,6 +37,7 @@ class BusinessCard(Contract):
         "PAYMENT_CARD",
         "POLICY_CERTIFICATE",
         "EXECUTION_STATUS",
+        "NEEDS_ASSESSMENT",
     ]
     details: dict[str, JsonValue]
 
@@ -68,6 +71,7 @@ class AgentResponse(Contract):
     text: str
     component: Component = TextCard()
     citations: list[Citation] = Field(default_factory=list)
+    recommendation_preview: ProductCard | None = None
     human_input: bool = False
     allowed_actions: tuple[AllowedAction, ...] = ()
 
@@ -93,18 +97,24 @@ class ProfileEditEvent(Contract):
 class QuoteEvent(Contract):
     kind: Literal["quote"] = "quote"
     command: CommandInput
-    payload: QuoteInput
+    payload: IllustrativeQuoteInput | QuoteInput
 
 
 class ProposalEvent(Contract):
     kind: Literal["proposal"] = "proposal"
     command: CommandInput
-    payload: ProposalInput
+    payload: CategoryProposalInput | ProposalInput
 
 
 class ApprovalEvent(Contract):
     kind: Literal["approval"] = "approval"
     payload: GateEvent
+
+
+class ReviewInformationEvent(Contract):
+    kind: Literal["review_information"] = "review_information"
+    command: CommandInput
+    payload: Information
 
 
 class PaymentEvent(Contract):
@@ -132,7 +142,7 @@ class ServicingEvent(Contract):
 
 
 class ShortcutEvent(Contract):
-    kind: Literal["profiles", "policies"]
+    kind: Literal["profiles", "policies", "explore_policy"]
     command: CommandInput
 
 
@@ -144,6 +154,7 @@ UserEvent = Annotated[
     | QuoteEvent
     | ProposalEvent
     | ApprovalEvent
+    | ReviewInformationEvent
     | PaymentEvent
     | WorkflowEvent
     | CertificateEvent

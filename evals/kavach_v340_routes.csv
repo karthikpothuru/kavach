@@ -1,0 +1,13 @@
+case_id,split,category,prompt,minimum_inr,term_years
+MP34-L01,development,pure_term,Find pure term policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L02,development,endowment,Find endowment policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L03,development,whole_life,Find whole life policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L04,development,ulip,Find ULIP policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L05,development,health_indemnity,Find indemnity health policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L06,development,critical_illness,Find critical illness policies with at least 10 lakh coverage and exactly 10 years,1000000,10
+MP34-L07,heldout,pure_term,Show pure term cover with exactly 10 years and coverage of at least INR 1000000,1000000,10
+MP34-L08,heldout,endowment,Show endowment cover with exactly 10 years and coverage of at least INR 1000000,1000000,10
+MP34-L09,heldout,whole_life,Show whole life cover with exactly 10 years and coverage of at least INR 1000000,1000000,10
+MP34-L10,heldout,ulip,Show ULIP cover with exactly 10 years and coverage of at least INR 1000000,1000000,10
+MP34-L11,heldout,health_indemnity,Show indemnity health cover with exactly 10 years and coverage of at least INR 1000000,1000000,10
+MP34-L12,heldout,critical_illness,Show critical illness cover with exactly 10 years and coverage of at least INR 1000000,1000000,10

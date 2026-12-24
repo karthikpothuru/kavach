@@ -1,0 +1,10 @@
+observability:
+  enabled: false
+  provider: langfuse
+  environment: development
+  capture_inputs: false
+  capture_outputs: false
+  capture_token_usage: true
+  capture_latency: true
+  mask_sensitive_data: true
+  fail_open: true

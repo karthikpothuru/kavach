@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from insurance_poc.config import Settings
 from insurance_poc.exceptions import ProviderError
 from insurance_poc.guardrails import trusted_source_text
+from insurance_poc.provider_metrics import record_provider
 
 T = TypeVar("T", bound=BaseModel)
 LOG = logging.getLogger(__name__)
@@ -93,14 +94,21 @@ class LangChainLLM:
                         stop_after_attempt=self.transport_attempts,
                     )
                 result = runnable.invoke(messages)
-        except Exception:
+        except Exception as error:
+            record_provider(
+                self.provider, self.model_name, (perf_counter() - start) * 1000, failed=True,
+                timed_out=isinstance(error, (TimeoutError, httpx.TimeoutException)),
+            )
             raise ProviderError("The configured language model request failed.") from None
         raw = result.get("raw") if isinstance(result, dict) else result
+        usage = getattr(raw, "usage_metadata", None) if self.capture_tokens else None
+        latency = 1000 * (perf_counter() - start)
+        record_provider(self.provider, self.model_name, latency, usage)
         LOG.info(
             "language_model provider=%s latency_ms=%.2f tokens=%s",
             self.provider,
-            1000 * (perf_counter() - start),
-            getattr(raw, "usage_metadata", None) if self.capture_tokens else None,
+            latency,
+            usage.get("total_tokens") if isinstance(usage, dict) and type(usage.get("total_tokens")) is int else None,
         )
         return result
 

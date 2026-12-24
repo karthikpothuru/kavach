@@ -9,6 +9,8 @@ from pathlib import Path
 from secrets import token_hex
 
 from kavach.domain import TERMINAL, BusinessError, State
+from kavach.review_store import REVIEW_SCHEMA
+from kavach.trace_lineage import LINEAGE_SCHEMA
 from kavach.transitions import require_transition
 
 SCHEMA = """
@@ -126,6 +128,63 @@ CREATE TABLE IF NOT EXISTS events (
 );
 """
 
+REGISTRATION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS thread_profiles (
+    thread_id TEXT PRIMARY KEY REFERENCES threads(id),
+    customer_id TEXT NOT NULL REFERENCES customers(id)
+);
+"""
+
+NEEDS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS preference_versions (
+    thread_id TEXT NOT NULL REFERENCES thread_profiles(thread_id),
+    version INTEGER NOT NULL CHECK (version > 0),
+    customer_revision INTEGER NOT NULL CHECK (customer_revision > 0),
+    event_id TEXT NOT NULL,
+    request_hash TEXT NOT NULL,
+    preferences TEXT NOT NULL CHECK (json_valid(preferences)),
+    PRIMARY KEY (thread_id, version),
+    UNIQUE (thread_id, event_id)
+);
+"""
+
+RECOMMENDATION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS recommendation_results (
+    thread_id TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    catalogue_version TEXT NOT NULL,
+    result TEXT NOT NULL CHECK (json_valid(result)),
+    PRIMARY KEY (thread_id, version),
+    FOREIGN KEY (thread_id, version) REFERENCES preference_versions(thread_id, version)
+);
+"""
+
+SELECTION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS policy_selections (
+    thread_id TEXT NOT NULL REFERENCES thread_profiles(thread_id),
+    version INTEGER NOT NULL CHECK (version > 0),
+    workflow_id TEXT NOT NULL UNIQUE REFERENCES workflows(id),
+    result_version INTEGER,
+    PRIMARY KEY (thread_id, version),
+    FOREIGN KEY (thread_id, result_version) REFERENCES recommendation_results(thread_id, version)
+);
+"""
+
+
+CAPABILITY_SCHEMA = """
+CREATE TABLE IF NOT EXISTS lifecycle_capabilities (
+    policy_id TEXT NOT NULL,
+    catalogue_version TEXT NOT NULL,
+    version TEXT NOT NULL,
+    data TEXT NOT NULL CHECK (json_valid(data)),
+    PRIMARY KEY(policy_id, catalogue_version, version)
+);
+CREATE TRIGGER IF NOT EXISTS immutable_capability_update BEFORE UPDATE ON lifecycle_capabilities
+    BEGIN SELECT RAISE(ABORT, 'capability version is immutable'); END;
+CREATE TRIGGER IF NOT EXISTS immutable_capability_delete BEFORE DELETE ON lifecycle_capabilities
+    BEGIN SELECT RAISE(ABORT, 'capability version is immutable'); END;
+"""
+
 
 def utc_now() -> datetime:
     return datetime.now(UTC)
@@ -145,11 +204,24 @@ class BusinessRepository:
         path.parent.mkdir(parents=True, exist_ok=True)
         with self.connection() as database:
             database.execute("PRAGMA journal_mode=WAL")
-            version = database.execute("PRAGMA user_version").fetchone()[0]
-            if version == 0:
-                database.executescript(f"BEGIN IMMEDIATE; {SCHEMA} PRAGMA user_version=1; COMMIT;")
-            elif version != 1:
-                raise BusinessError("SCHEMA_VERSION", "Unsupported business database version.")
+            self._migrate(database)
+
+    @staticmethod
+    def _migrate(database):
+        version = database.execute("PRAGMA user_version").fetchone()[0]
+        if version == 8:
+            return
+        if not 0 <= version <= 7:
+            raise BusinessError("SCHEMA_VERSION", "Unsupported business database version.")
+        legacy = "" if version >= 6 else (
+            f"{SCHEMA} {REGISTRATION_SCHEMA} {NEEDS_SCHEMA} "
+            f"{RECOMMENDATION_SCHEMA} {SELECTION_SCHEMA} {REVIEW_SCHEMA}"
+        )
+        try:
+            database.executescript(f"BEGIN IMMEDIATE; {legacy} {CAPABILITY_SCHEMA} {LINEAGE_SCHEMA} PRAGMA user_version=8; COMMIT;")
+        except sqlite3.DatabaseError:
+            database.rollback()
+            raise
 
     @contextmanager
     def connection(self) -> Iterator[sqlite3.Connection]:
@@ -173,6 +245,16 @@ class BusinessRepository:
                 database.rollback()
                 raise
 
+    @contextmanager
+    def read(self) -> Iterator[sqlite3.Connection]:
+        database = sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=2)
+        try:
+            database.row_factory = sqlite3.Row
+            database.execute("PRAGMA query_only=ON")
+            yield database
+        finally:
+            database.close()
+
     def create_thread(self, token: str | None = None) -> tuple[str, str]:
         if token is None:
             token = token_hex(32)
@@ -190,6 +272,15 @@ class BusinessRepository:
         ).fetchone()
         if row is None:
             raise BusinessError("OWNERSHIP", "The conversation is unavailable.")
+
+    @classmethod
+    def registered_profile(cls, database: sqlite3.Connection, thread: str, owner: str):
+        cls.require_thread(database, thread, owner)
+        return database.execute(
+            "SELECT c.* FROM thread_profiles r JOIN customers c ON c.id=r.customer_id "
+            "WHERE r.thread_id=? AND c.owner_id=?",
+            (thread, owner),
+        ).fetchone()
 
     @staticmethod
     def owned_workflow(database: sqlite3.Connection, workflow: str, owner: str) -> sqlite3.Row:

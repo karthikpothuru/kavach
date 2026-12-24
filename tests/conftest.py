@@ -40,3 +40,33 @@ def talk(app):
 def onboard(talk):
     assert "Profile ready" in talk(PROFILE).text
     return talk
+@pytest.fixture
+def native_only(monkeypatch):
+    from kavach import controller
+
+    load = controller.read_config
+
+    def load_native(directory):
+        rates, rules = load(directory)
+        staged = rules.lifecycle.model_copy(update={'version': 'lifecycle-native-test-v1', 'purchase_policies': ()})
+        return rates, rules.model_copy(update={'lifecycle': staged})
+
+    monkeypatch.setattr(controller, 'read_config', load_native)
+
+
+
+@pytest.fixture
+def unavailable_schedule(monkeypatch, native_only):
+    """Exercise the original A missing-rate guard with the illustrative schedule offline."""
+    from kavach.proposal import ProposalService
+    from kavach.rating import RateRepository
+
+    init = ProposalService.__init__
+
+    def without_illustrations(self, actions, rates, rules, catalogue):
+        init(self, actions, rates, rules, catalogue)
+        # Simulate loss of the optional schedule after a validated native-only startup.
+        self.rates = rates.model_copy(update={"illustrative": None})
+        self.illustrations = RateRepository(self.rates, rules)
+
+    monkeypatch.setattr(ProposalService, "__init__", without_illustrations)

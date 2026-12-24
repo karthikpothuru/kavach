@@ -1,0 +1,5 @@
+id,scenario,expected
+DEF-GOLD-001,Reported 10-year configuration and explicit policy change,Missing rate guardrail and recovery with profile and strict preferences intact
+DEF-GOLD-002,Change a quotable offer from annual with rider to monthly without rider,Exact installments and stale quote rejection
+DEF-GOLD-003,Catalogue search above a rated term's maturity threshold,Search and citation intact with enquiry-only classification
+DEF-GOLD-004,Reach payment after three customer decisions,Mandatory portal and payment notices visible

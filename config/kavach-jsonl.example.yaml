@@ -1,0 +1,6 @@
+observability:
+  provider: jsonl
+  enabled: true
+  capacity: 256
+  max_bytes: 1048576
+  files: 3

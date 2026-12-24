@@ -31,7 +31,9 @@ class BusinessActions:
         payload: Contract | None,
         apply: Callable[[sqlite3.Connection, str], dict],
     ) -> dict:
-        owner = owner_digest(token)
+        return self._execute_owned(owner_digest(token), event, kind, payload, apply)
+
+    def _execute_owned(self, owner, event, kind, payload, apply):
         material = [kind, event.model_dump(mode="json")]
         material.append(payload.model_dump(mode="json") if payload is not None else None)
         digest = hashlib.sha256(

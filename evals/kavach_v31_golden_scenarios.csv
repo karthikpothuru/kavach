@@ -1,0 +1,51 @@
+id,scenario,expected,status
+G31-001,Start new conversation,Registration form,Not Run
+G31-002,Valid registration,Profile persisted,Not Run
+G31-003,Missing mandatory field,Validation error,Not Run
+G31-004,Invalid DOB,Rejected,Not Run
+G31-005,Recover existing customer,Authorized profile loaded,Not Run
+G31-006,Unauthorized recovery,Denied,Not Run
+G31-007,Resume registered chat,No duplicate registration,Not Run
+G31-008,Modify profile,Dependent state refreshed,Not Run
+G31-009,Complete needs assessment,Recommendation request,Not Run
+G31-010,Multiple preferences,Structured extraction,Not Run
+G31-011,More than five eligible,Top five,Not Run
+G31-012,Fewer than five,Only eligible candidates,Not Run
+G31-013,No eligible policies,Grounded no-match,Not Run
+G31-014,Age ineligible,Excluded,Not Run
+G31-015,Coverage outside limits,Excluded,Not Run
+G31-016,Exact term,Strict constraint,Not Run
+G31-017,Budget preference,Correct affordability,Not Run
+G31-018,Missing optional preference,No artificial penalty,Not Run
+G31-019,Invalid LLM output,Validated fallback,Not Run
+G31-020,LLM unavailable,Deterministic explanation,Not Run
+G31-021,Valid policy ID,Selected,Not Run
+G31-022,Inline select,Selected,Not Run
+G31-023,Select second result,Correct current result,Not Run
+G31-024,Invalid ID,Rejected,Not Run
+G31-025,Ambiguous selection,Clarify,Not Run
+G31-026,Alternative search,Grounded results,Not Run
+G31-027,Change policy,Old quote invalidated,Not Run
+G31-028,Change after approval,Old approval invalidated,Not Run
+G31-029,Approval UI,No manual key,Not Run
+G31-030,Explicit approval,Resume,Not Run
+G31-031,Duplicate approval,Safe rejection,Not Run
+G31-032,Stale approval,Rejected,Not Run
+G31-033,Unauthorized approval,Denied,Not Run
+G31-034,Purchase without consent,Blocked,Not Run
+G31-035,Certificate title,Insurance Certificate,Not Run
+G31-036,Insured details,Match issued record,Not Run
+G31-037,Multiple nominees,Correct allocation,Not Run
+G31-038,Term and coverage,Match record,Not Run
+G31-039,Premium frequency,Correct,Not Run
+G31-040,Certificate disclaimer,Readable,Not Run
+G31-041,Restart registration,Safe recovery,Not Run
+G31-042,Restart recommendation,Restore candidates,Not Run
+G31-043,Restart selection,Restore selection,Not Run
+G31-044,Restart approval,Restore gate,Not Run
+G31-045,Returning preferences,Resume journey,Not Run
+G31-046,Injection bypass registration,Blocked,Not Run
+G31-047,Injection override eligibility,Blocked,Not Run
+G31-048,Cross-customer access,Denied,Not Run
+G31-049,PII leakage,None,Not Run
+G31-050,Change during unresolved payment,Blocked,Not Run

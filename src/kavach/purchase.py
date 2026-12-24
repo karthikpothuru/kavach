@@ -39,7 +39,10 @@ def verify_authorizations(database, row, owner, now) -> Quote:
             "APPROVALS_REQUIRED", "All three approvals are required for mock payment."
         )
     record = workflow_quote(database, row, quote_id)
-    return Quote.model_validate_json(record["breakdown"])
+    quote = Quote.model_validate_json(record["breakdown"])
+    if decision.quote is not None and decision.quote != quote:
+        raise BusinessError("UNDERWRITING_REQUIRED", "Mock payment requires the quote assessed by underwriting.")
+    return quote
 
 
 class Purchase:

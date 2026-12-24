@@ -1,0 +1,2 @@
+# Use and attribution
+The supplied repository did not declare a standalone redistribution license. Retain all source notices and restrict use to authorized training under the owner's terms. Obtain separate permission before redistribution. The catalogue and policies are synthetic. No production insurance activity is authorized. Third-party distributions remain under their respective licenses. Consult each wheel's dist-info METADATA and license files for terms. The wheel inventory records package names and versions.

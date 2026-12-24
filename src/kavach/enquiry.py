@@ -1,6 +1,7 @@
 """Reuse the frozen catalogue, query rewrite, strict retrieval and grounding."""
 
 from collections import OrderedDict
+from dataclasses import replace
 from threading import RLock
 
 from pydantic import Field
@@ -17,6 +18,7 @@ from insurance_poc.rag.requirements import PendingClarification, SearchRequireme
 from insurance_poc.rag.retrieval import Retriever
 from kavach.domain import BusinessError, Contract, Product, ProductId
 from kavach.graph import Frame
+from kavach.routing import Intent
 
 
 class Citation(Contract):
@@ -49,9 +51,11 @@ class Enquiry:
             self.model = model or (OfflineLLM() if offline else create_llm(settings, verify=True))
             docs = {doc.id: doc for doc in self.ingestion.documents}
             policies = {doc.id: doc for doc in self.ingestion.policies}
+            self.policy_documents = policies
             finder = Retriever(
                 vector, self.embedding, docs, settings.retrieval, self.ingestion.report
             )
+            self.finder = finder
             self.orchestrator = Orchestrator(settings, self.model, finder, vector, policies)
             self.version = self.ingestion.report.source_fingerprint
             self.products = {
@@ -96,7 +100,13 @@ class Enquiry:
                 self.sessions.popitem(last=False)
             reply = self.orchestrator.validate_input(text)
             if reply is None:
-                reply = self.orchestrator.handle(text, session, anonymous=True)
+                # An independent comparison must not consume a pending catalogue clarification.
+                enquiry_session = (
+                    replace(session, clarification=None)
+                    if frame.get("intent") == Intent.POLICY_COMPARE and session.clarification
+                    else session
+                )
+                reply = self.orchestrator.handle(text, enquiry_session, anonymous=True)
             products = [self.product(doc_id) for doc_id in reply.policy_ids]
             citations = [
                 Citation(doc_id=item.doc_id, uin=item.uin, insurer=item.insurer)
